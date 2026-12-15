@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89a6da48e769ed0468b967b4a6041ad3, type: 3}
+  m_Name: Konro_Narration
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::FoodNarration
+  filePrefix: Konro
+  timeline: {fileID: 11400000, guid: 2fb0bbcd4efe8b14f8fd95e9f5e91eb0, type: 2}
+  model: {fileID: 919132149155446097, guid: 98d73ccc1d91b594ab8625b2d1ad948d, type: 3}
+  viewCamera: {fileID: 919132149155446097, guid: f26bfd1dae608e940901d920b513e4e0, type: 3}
+  steps:
+  - clip: 01_Appear
+    audio: {fileID: 8300000, guid: 4a7283dc7edce41499c5bee4ee88344b, type: 3}
+  - clip: 02_Showcase
+    audio: {fileID: 8300000, guid: 92aa3e4102037344fab23efa8ea82a04, type: 3}
+  - clip: 02_Transisi
+    audio: {fileID: 0}
+  - clip: 03_Kluwak
+    audio: {fileID: 8300000, guid: a69cdb3d75aabd64cbd66d94f418bc53, type: 3}
+  - clip: 04_Iga
+    audio: {fileID: 8300000, guid: 083f1be63e91fa94da0e304b31c5c7cf, type: 3}
+  - clip: 05_Topping
+    audio: {fileID: 8300000, guid: ee5ca9c476e53214fa32a8d37d4f935f, type: 3}
+  - clip: 06_Reveal
+    audio: {fileID: 8300000, guid: 36772ae12bfb0c244a5ae92e714188f1, type: 3}
+  - clip: 07_CloseUp
+    audio: {fileID: 8300000, guid: 541c79afb64b53243b9500ece1b10e6b, type: 3}
+  sounds: []
+  minSpeed: 0.6

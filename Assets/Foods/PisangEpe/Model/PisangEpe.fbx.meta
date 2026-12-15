@@ -1,0 +1,613 @@
+fileFormatVersion: 2
+guid: bb3529565fb9d80488b915c074a266e2
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Aliran_Saus_Gula_Merah
+    second: {fileID: 2100000, guid: 394090b9e0e906247bfae73282c18c4e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Besi_Panggangan
+    second: {fileID: 2100000, guid: 7ecf0fa4ff1846b41b1894582e369f55, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Ikatan_Rotan_Gelap
+    second: {fileID: 2100000, guid: 3deff3032ad30ad46a7674cd0dbc9c51, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Kayu_Penjepit
+    second: {fileID: 2100000, guid: 42af0cfaa9eb16a4d88a387b656c55d5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Piring_Keramik_Varian
+    second: {fileID: 2100000, guid: d7d0610f841fac34cb4d996e1d77ebc0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Piring_Keramik_WARM_CREAM
+    second: {fileID: 2100000, guid: b73339e96b56543498b5f8e11658cab8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Saus_Wadah_Berputar
+    second: {fileID: 2100000, guid: 8c4f5bc25e3fd0f419b3f998a4c26923, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Sendok_Sayur_Polos
+    second: {fileID: 2100000, guid: 2ec3d0c4cbd029c4d9126ae7d6f6939a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Sendok_Stainless_Klasik
+    second: {fileID: 2100000, guid: 98b82f8c01aaecd469c5b3a047e19ae4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Susu_Kental_Manis
+    second: {fileID: 2100000, guid: 62b02abeb253010499f27bc2d58bbdbe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Tatakan_Plating
+    second: {fileID: 2100000, guid: 5f4c2a7e4e7c82b46926043ba0d49f64, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wadah_Gula_Merah
+    second: {fileID: 2100000, guid: e5838f4ae2647314a8682898a3718dc8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P1_Alas_Daun_Pisang_Atas_Baked
+    second: {fileID: 2100000, guid: a6214693eba5c244bba91b47a74e2929, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P1_Alas_Daun_Pisang_Bawah_Baked
+    second: {fileID: 2100000, guid: f65750890a54e8a459e6d20829abf0b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P1_Bara_Arang_Baked
+    second: {fileID: 2100000, guid: fc80ad798501d0842b0f7e1ceca53454, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P1_Piring_Anyaman_Rotan_Baked
+    second: {fileID: 2100000, guid: cbd37f6264b0cfa43b25e5ddb2c216cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P1_Pisang_Epe_1_Baked
+    second: {fileID: 2100000, guid: 6b88fe6124c5a8a4ca7b34a11666e71c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P1_Pisang_Epe_2_Baked
+    second: {fileID: 2100000, guid: 7a584e0912cd5ff45aac6ea1038d2319, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P1_Pisang_Epe_3_Baked
+    second: {fileID: 2100000, guid: d361455c0b626c9488486b1895ee268d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P1_Pisang_Epe_4_Baked
+    second: {fileID: 2100000, guid: 712ade852ceb24c49919a7cac8022242, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P1_Talenan_Masak_Baked
+    second: {fileID: 2100000, guid: 5f39f6b267e48b9438ec122df72f1c4c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P2_Genangan_Saus_Piring_Baked
+    second: {fileID: 2100000, guid: bf839681eb773cd4f92aae72b3899368, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P2_Pisang_Epe_1_Baked
+    second: {fileID: 2100000, guid: 59cbece9016b7bf46b29f17d32b30b2e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P2_Pisang_Epe_2_Baked
+    second: {fileID: 2100000, guid: 395ef196e15074c4ea47cf6578964404, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P2_Pisang_Epe_3_Baked
+    second: {fileID: 2100000, guid: 0b1d32f4069871d489d72ea36085e715, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P2_Pisang_Epe_4_Baked
+    second: {fileID: 2100000, guid: 0d4ef2a93bebea248ac07a409818da29, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Coklat_Keju_Genangan_Dasar_Baked
+    second: {fileID: 2100000, guid: 2cf8bb1d231e8fe42a3a0e47e6c0993e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Coklat_Keju_Gundukan_Milo_Baked
+    second: {fileID: 2100000, guid: f2d90c7f7eea3464aaaf1021243d860c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Coklat_Keju_Keju_Parut_Baked
+    second: {fileID: 2100000, guid: 1dc83040c1b33364999140af2e468a72, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Coklat_Keju_Parutan_Coklat_Batang_Baked
+    second: {fileID: 2100000, guid: 0553255767c1e6c4d811f8503e75b7eb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Coklat_Keju_Pisang_1_Baked
+    second: {fileID: 2100000, guid: 0ef40a116e73fb64082bcdaa8ef41081, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Coklat_Keju_Pisang_2_Baked
+    second: {fileID: 2100000, guid: ee393c5534a768344900d53188aff778, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Coklat_Keju_Pisang_3_Baked
+    second: {fileID: 2100000, guid: d453e794d9f150a40b4fa6f06cb15d44, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Coklat_Keju_Pisang_4_Baked
+    second: {fileID: 2100000, guid: 67239ad4428b61342b136efb8f2a3025, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Coklat_Keju_Siraman_Coklat_Baked
+    second: {fileID: 2100000, guid: 31e5067cd215c844eb45905ceee6b2df, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Gula_Merah_Keju_Genangan_Dasar_Baked
+    second: {fileID: 2100000, guid: b5e7551692990304fa43810f6029ccc0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Gula_Merah_Keju_Keju_Parut_Baked
+    second: {fileID: 2100000, guid: 34b7aa37d768b244c8ac63385d61bc0c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Gula_Merah_Keju_Pisang_1_Baked
+    second: {fileID: 2100000, guid: 1b1ab247a7134c34ebee6aadb222fb53, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Gula_Merah_Keju_Pisang_2_Baked
+    second: {fileID: 2100000, guid: 2dd3d5de7bf9a654e93638763511396d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Gula_Merah_Keju_Pisang_3_Baked
+    second: {fileID: 2100000, guid: 17cb4aefad3e50d498fa7589c37911e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Gula_Merah_Keju_Pisang_4_Baked
+    second: {fileID: 2100000, guid: 01ba132226b4ac44396e6963cac58763, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Gula_Merah_Keju_Siraman_GulaMerah_Baked
+    second: {fileID: 2100000, guid: 0458a75fa74ab8241b1317e7a89bc732, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Keju_Genangan_Dasar_Baked
+    second: {fileID: 2100000, guid: e97c2205787c29748a76691b922bfc1d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Keju_Keju_Parut_Baked
+    second: {fileID: 2100000, guid: cf5467c58ad7bb64195d304989b0459d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Keju_Pisang_1_Baked
+    second: {fileID: 2100000, guid: 5d87bf258e332be4d9122f13203d9bba, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Keju_Pisang_2_Baked
+    second: {fileID: 2100000, guid: 8ce2191232d28524a95cde2c4f978c82, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Keju_Pisang_3_Baked
+    second: {fileID: 2100000, guid: 13e7d04436b57d54e8199497bebae89e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Keju_Pisang_4_Baked
+    second: {fileID: 2100000, guid: 5a4e515ff41327b498ebbb4e574de252, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Original_Genangan_Dasar_Baked
+    second: {fileID: 2100000, guid: e639a8ffc7df9724192fd60fb4863d98, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Original_Pisang_1_Baked
+    second: {fileID: 2100000, guid: 17a5b23b4c4d8014b9619d87cb677be6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Original_Pisang_2_Baked
+    second: {fileID: 2100000, guid: 3a1f3078e3e69e64a876028b96e52354, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Original_Pisang_3_Baked
+    second: {fileID: 2100000, guid: c99723dc30254ab45b246b977194bbd1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: P3_Original_Pisang_4_Baked
+    second: {fileID: 2100000, guid: 5237e76a67b54814c919de2b456f9e53, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 0
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: 01_Pembakaran
+      takeName: Scene
+      internalID: -623603649343465320
+      firstFrame: 1
+      lastFrame: 132
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: 02_Penjepitan
+      takeName: Scene
+      internalID: -1609281748187839663
+      firstFrame: 132
+      lastFrame: 242
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: 03_Epe_Siap
+      takeName: Scene
+      internalID: 723096430288179899
+      firstFrame: 242
+      lastFrame: 346
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: 04_Piring
+      takeName: Scene
+      internalID: 1963079803359675471
+      firstFrame: 347
+      lastFrame: 456
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: 05_Saus
+      takeName: Scene
+      internalID: -626948583029366203
+      firstFrame: 456
+      lastFrame: 536
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: 06_Siram_Saus
+      takeName: Scene
+      internalID: -8206857311389296499
+      firstFrame: 536
+      lastFrame: 626
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: 07_Varian_Rasa
+      takeName: Scene
+      internalID: -4885119122951247324
+      firstFrame: 627
+      lastFrame: 1010
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: 08_Penutup
+      takeName: Scene
+      internalID: -4807389317913785953
+      firstFrame: 1012
+      lastFrame: 1068
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

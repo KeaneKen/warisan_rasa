@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89a6da48e769ed0468b967b4a6041ad3, type: 3}
+  m_Name: PisangEpe_Narration
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::FoodNarration
+  filePrefix: PisangEpe
+  timeline: {fileID: 11400000, guid: 1860817ffe6233544b3dc5a40dca31cd, type: 2}
+  model: {fileID: 919132149155446097, guid: bb3529565fb9d80488b915c074a266e2, type: 3}
+  viewCamera: {fileID: 919132149155446097, guid: df42c3ca05195fa409cfeb214c77890c, type: 3}
+  steps:
+  - clip: 01_Pembakaran
+    audio: {fileID: 8300000, guid: 7521e84f011396742a4a5b025bb4bf24, type: 3}
+  - clip: 02_Penjepitan
+    audio: {fileID: 8300000, guid: d068f0a8bad486f439fd007d47c17f2d, type: 3}
+  - clip: 03_Epe_Siap
+    audio: {fileID: 8300000, guid: a9cf9fb7f1b373a489dbcbadf2e27e6b, type: 3}
+  - clip: 04_Piring
+    audio: {fileID: 8300000, guid: d776266a12edd5a47848f0eb90cb8d58, type: 3}
+  - clip: 05_Saus
+    audio: {fileID: 8300000, guid: 6ad8bdcc9975d2848a56252f1a670dd9, type: 3}
+  - clip: 06_Siram_Saus
+    audio: {fileID: 8300000, guid: 456be0650d3126046ba471238873de05, type: 3}
+  - clip: 07_Varian_Rasa
+    audio: {fileID: 8300000, guid: 51ab8f5cafe56fc489d95b5429bd6978, type: 3}
+  - clip: 08_Penutup
+    audio: {fileID: 8300000, guid: 93a0c32cd910cab409f0814bfb949f1b, type: 3}
+  sounds: []
+  minSpeed: 0.6
