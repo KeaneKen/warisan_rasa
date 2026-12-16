@@ -7,7 +7,8 @@ using UnityEngine;
 public class FoodDataTests
 {
     static readonly string[] FoodIds = { "coto", "konro", "jalangkote", "pisang_ijo", "pisang_epe" };
-    const string SilentClipName = "02_Transisi";
+    // silent transition clips (02_Transisi, 00_Transisi): same rule as FoodNarration
+    const string SilentClipMarker = "Transisi";
 
     FoodDatabase database;
 
@@ -96,7 +97,7 @@ public class FoodDataTests
 
         foreach (FoodStep step in food.steps)
         {
-            if (step.clipName == SilentClipName)
+            if (step.clipName.Contains(SilentClipMarker))
             {
                 continue;
             }

@@ -25,6 +25,10 @@ MonoBehaviour:
   - sirup merah
   - susu kental manis
   steps:
+  - clipName: 00_Sejarah
+    caption: Es pisang ijo, kudapan ikonik khas Makassar.
+  - clipName: 00_Transisi
+    caption:
   - clipName: 01_Intro
     caption: Pisang berbalut adonan hijau beraroma pandan.
   - clipName: 02_Bubur_Sumsum

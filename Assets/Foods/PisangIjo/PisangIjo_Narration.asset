@@ -17,8 +17,12 @@ MonoBehaviour:
   model: {fileID: 919132149155446097, guid: 99b7e6a9c030b8e4b9629e2ca3cb1c75, type: 3}
   viewCamera: {fileID: 919132149155446097, guid: e0da4bb72a4fe4d4a9935c4007eaf922, type: 3}
   steps:
+  - clip: 00_Sejarah
+    audio: {fileID: 8300000, guid: 1bdfe1bf305c1b147b64257a08595109, type: 3}
+  - clip: 00_Transisi
+    audio: {fileID: 0}
   - clip: 01_Intro
-    audio: {fileID: 8300000, guid: 1d0e6e55a344c2e47819a8c5c033ff4b, type: 3}
+    audio: {fileID: 8300000, guid: 01497b5c72215fd4b8f77714ae7ecbd0, type: 3}
   - clip: 02_Bubur_Sumsum
     audio: {fileID: 8300000, guid: 8069692a77045b2448c0e2f1d19bb0a1, type: 3}
   - clip: 03_Es_Serut
@@ -29,16 +33,16 @@ MonoBehaviour:
     audio: {fileID: 0}
   sounds:
   - clip: 01_Intro
-    frame: 55
+    frame: 36
     audio: {fileID: 8300000, guid: 797d8fd50a3c38c4688cc2382d13d70c, type: 3}
   - clip: 01_Intro
-    frame: 63
+    frame: 44
     audio: {fileID: 8300000, guid: 797d8fd50a3c38c4688cc2382d13d70c, type: 3}
   - clip: 01_Intro
-    frame: 84
+    frame: 65
     audio: {fileID: 8300000, guid: 797d8fd50a3c38c4688cc2382d13d70c, type: 3}
   - clip: 01_Intro
-    frame: 93
+    frame: 74
     audio: {fileID: 8300000, guid: 797d8fd50a3c38c4688cc2382d13d70c, type: 3}
   - clip: 02_Bubur_Sumsum
     frame: 17
