@@ -14,24 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   id: pisang_epe
   displayName: Pisang Epe
-  shortDescription: TODO
+  shortDescription: Pisang kepok bakar yang dijepit pipih lalu disiram saus gula merah. Epe dalam bahasa Makassar berarti jepit.
   thumbnail: {fileID: 0}
-  ingredients: []
+  ingredients:
+  - pisang kepok
+  - gula merah
+  - keju
+  - cokelat
   steps:
   - clipName: 01_Pembakaran
-    caption: TODO
+    caption: Pisang dibakar di atas bara api.
   - clipName: 02_Penjepitan
-    caption: TODO
+    caption: Kenalkan, pisang epe khas Makassar.
   - clipName: 03_Epe_Siap
-    caption: TODO
+    caption: Epe artinya jepit, pisang dijepit sampai pipih.
   - clipName: 04_Piring
-    caption: TODO
+    caption: Bagian paling menggoda, sausnya.
   - clipName: 05_Saus
-    caption: TODO
+    caption: Saus gula merah yang manis.
   - clipName: 06_Siram_Saus
-    caption: TODO
+    caption: Lembut, legit, dan manis.
   - clipName: 07_Varian_Rasa
-    caption: TODO
+    caption: Original, keju, gula merah keju, cokelat keju.
   - clipName: 08_Penutup
-    caption: TODO
+    caption: Sekali coba, bikin ingin lagi.
   view3DSceneName: PisangEpe3DView

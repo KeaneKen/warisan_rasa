@@ -14,18 +14,25 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   id: pisang_ijo
   displayName: Pisang Ijo
-  shortDescription: TODO
+  shortDescription: Pisang berbalut adonan hijau beraroma pandan, disajikan dengan bubur sumsum, es serut, sirup merah, dan susu kental manis.
   thumbnail: {fileID: 0}
-  ingredients: []
+  ingredients:
+  - pisang
+  - tepung beras
+  - pandan
+  - santan
+  - es serut
+  - sirup merah
+  - susu kental manis
   steps:
   - clipName: 01_Intro
-    caption: TODO
+    caption: Pisang berbalut adonan hijau beraroma pandan.
   - clipName: 02_Bubur_Sumsum
-    caption: TODO
+    caption: Disiram bubur sumsum santan yang hangat.
   - clipName: 03_Es_Serut
-    caption: TODO
+    caption: Ditambah es serut yang dingin.
   - clipName: 04_Sirup_Susu
-    caption: TODO
+    caption: Sirup merah dan susu kental manis.
   - clipName: 05_Selesai
-    caption: TODO
+    caption: Es pisang ijo siap dinikmati.
   view3DSceneName: PisangIjo3DView

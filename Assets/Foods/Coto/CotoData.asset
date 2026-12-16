@@ -14,26 +14,36 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   id: coto
   displayName: Coto Makassar
-  shortDescription: TODO
+  shortDescription: Sup daging sapi khas Makassar dengan kuah dari air cucian beras, kacang tanah, dan sekitar 40 rempah. Dikenal sejak zaman Kerajaan Gowa.
   thumbnail: {fileID: 0}
-  ingredients: []
+  ingredients:
+  - daging sapi
+  - air cucian beras
+  - kacang tanah
+  - kemiri
+  - ketumbar
+  - jintan
+  - bawang goreng
+  - daun bawang
+  - jeruk nipis
+  - ketupat atau burasa
   steps:
   - clipName: 01_Appear
-    caption: TODO
+    caption: Ini dia, coto Makassar.
   - clipName: 02_Showcase
-    caption: TODO
+    caption: Sup daging sapi khas Makassar sejak zaman Kerajaan Gowa.
   - clipName: 02_Transisi
     caption:
   - clipName: 03_Keunikan
-    caption: TODO
+    caption: Kuahnya dari air cucian beras dan kacang tanah goreng.
   - clipName: 04_Rempah
-    caption: TODO
+    caption: Sekitar 40 rempah, disebut Ampah Patang Pulo.
   - clipName: 05_Daging
-    caption: TODO
+    caption: Lalu potongan daging sapinya masuk.
   - clipName: 06_Topping
-    caption: TODO
+    caption: Bawang goreng, daun bawang dan jeruk nipis.
   - clipName: 07_Reveal
-    caption: TODO
+    caption: Dinikmati bersama burasa atau ketupat.
   - clipName: 08_CloseUp
-    caption: TODO
+    caption: Paling nikmat disantap hangat.
   view3DSceneName: Coto3DView
