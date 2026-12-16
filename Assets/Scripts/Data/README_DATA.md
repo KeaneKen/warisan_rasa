@@ -10,6 +10,13 @@
 | `PassportStorage.cs` | Status "Sudah makan", disimpan di HP lewat `PlayerPrefs` |
 | `FoodStepTracker.cs` | Memberi tahu klip mana yang sedang diputar |
 
+## Assembly
+
+Script di folder ini masuk assembly `WarisanRasa.Data` (`WarisanRasa.Data.asmdef`, dengan `autoReferenced` aktif).
+
+- Script biasa (tanpa `.asmdef`) langsung bisa memakai `FoodData`, `FoodDatabase`, `PassportStorage`, dan `FoodStepTracker`.
+- Kalau kamu membuat `.asmdef` sendiri, tambahkan `WarisanRasa.Data` ke daftar referensinya.
+
 ## Field `FoodData`
 
 | Field | Isi |
