@@ -8,17 +8,12 @@ public class FoodStepTracker : MonoBehaviour
     // FoodNarration creates the food animation track with this name.
     const string AnimationTrackName = "Model";
 
-    PlayableDirector director;
-    TrackAsset animationTrack;
-
-    void Awake()
-    {
-        director = GetComponent<PlayableDirector>();
-        animationTrack = FindAnimationTrack(director.playableAsset as TimelineAsset);
-    }
-
+    // Reads the Timeline that is on the director now, so a Timeline that is set later is also used.
     public string GetCurrentClipName()
     {
+        PlayableDirector director = GetComponent<PlayableDirector>();
+        TrackAsset animationTrack = FindAnimationTrack(director.playableAsset as TimelineAsset);
+
         if (animationTrack == null)
         {
             return string.Empty;
