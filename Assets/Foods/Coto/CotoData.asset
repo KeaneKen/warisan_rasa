@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 445d6ded564347099aa5efa4ddf13ffa, type: 3}
+  m_Name: CotoData
+  m_EditorClassIdentifier:
+  id: coto
+  displayName: Coto Makassar
+  shortDescription: Sup daging sapi khas Makassar dengan kuah dari air cucian beras, kacang tanah, dan sekitar 40 rempah. Dikenal sejak zaman Kerajaan Gowa.
+  thumbnail: {fileID: 0}
+  ingredients:
+  - daging sapi
+  - air cucian beras
+  - kacang tanah
+  - kemiri
+  - ketumbar
+  - jintan
+  - bawang goreng
+  - daun bawang
+  - jeruk nipis
+  - ketupat atau burasa
+  steps:
+  - clipName: 01_Appear
+    caption: Ini dia, coto Makassar.
+  - clipName: 02_Showcase
+    caption: Sup daging sapi khas Makassar sejak zaman Kerajaan Gowa.
+  - clipName: 02_Transisi
+    caption:
+  - clipName: 03_Keunikan
+    caption: Kuahnya dari air cucian beras dan kacang tanah goreng.
+  - clipName: 04_Rempah
+    caption: Sekitar 40 rempah, disebut Ampah Patang Pulo.
+  - clipName: 05_Daging
+    caption: Lalu potongan daging sapinya masuk.
+  - clipName: 06_Topping
+    caption: Bawang goreng, daun bawang dan jeruk nipis.
+  - clipName: 07_Reveal
+    caption: Dinikmati bersama burasa atau ketupat.
+  - clipName: 08_CloseUp
+    caption: Paling nikmat disantap hangat.
+  view3DSceneName: Coto3DView

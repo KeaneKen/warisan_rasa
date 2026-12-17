@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-8053143625453110213
+--- !u!114 &-8536448860418814291
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
   m_Name: AudioPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
-  m_Clip: {fileID: 8300000, guid: 797d8fd50a3c38c4688cc2382d13d70c, type: 3}
+  m_Clip: {fileID: 8300000, guid: fc34869bb183fad4badca9432fc7013b, type: 3}
   m_Loop: 0
   m_bufferingTime: 0.1
   m_ClipProperties:
@@ -73,23 +73,6 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
---- !u!114 &-6918152102174874782
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
-  m_Name: AudioPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
-  m_Clip: {fileID: 8300000, guid: 797d8fd50a3c38c4688cc2382d13d70c, type: 3}
-  m_Loop: 0
-  m_bufferingTime: 0.1
-  m_ClipProperties:
-    volume: 1
 --- !u!114 &-6896975020613099110
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -112,23 +95,6 @@ MonoBehaviour:
   m_Loop: 0
   m_Version: 1
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
---- !u!114 &-6895504199847271924
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
-  m_Name: AudioPlayableAsset
-  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
-  m_Clip: {fileID: 8300000, guid: 797d8fd50a3c38c4688cc2382d13d70c, type: 3}
-  m_Loop: 0
-  m_bufferingTime: 0.1
-  m_ClipProperties:
-    volume: 1
 --- !u!114 &-6443458621942408881
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -190,10 +156,10 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 0
+    m_Start: 4.333333333333333
     m_ClipIn: 0
     m_Asset: {fileID: 517284365476072734}
-    m_Duration: 11.38938775510204
+    m_Duration: 7.448390022675737
     m_TimeScale: 1
     m_ParentTrack: {fileID: -5171341985554274914}
     m_EaseInDuration: 0
@@ -202,25 +168,7 @@ MonoBehaviour:
     m_BlendOutDuration: -1
     m_MixInCurve:
       serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+      m_Curve: []
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -259,7 +207,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: 01_Intro
   - m_Version: 1
-    m_Start: 11.416666666666666
+    m_Start: 14.583333333333332
     m_ClipIn: 0
     m_Asset: {fileID: -4173319393091985767}
     m_Duration: 7.81061224489796
@@ -328,7 +276,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: 02_Bubur_Sumsum
   - m_Version: 1
-    m_Start: 19.541666666666664
+    m_Start: 22.708333333333332
     m_ClipIn: 0
     m_Asset: {fileID: -5691755236352957233}
     m_Duration: 4.675918367346939
@@ -397,7 +345,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: 03_Es_Serut
   - m_Version: 1
-    m_Start: 24.541666666666664
+    m_Start: 27.708333333333332
     m_ClipIn: 0
     m_Asset: {fileID: -7546371331492696143}
     m_Duration: 11.885714285714286
@@ -466,7 +414,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: 04_Sirup_Susu
   - m_Version: 1
-    m_Start: 36.45833333333333
+    m_Start: 39.625
     m_ClipIn: 0
     m_Asset: {fileID: -7046268141559362114}
     m_Duration: 2.3333333333333335
@@ -534,13 +482,155 @@ MonoBehaviour:
     m_PostExtrapolationTime: 0
     m_PreExtrapolationTime: 0
     m_DisplayName: 05_Selesai (no audio yet)
+  - m_Version: 1
+    m_Start: 0
+    m_ClipIn: 0
+    m_Asset: {fileID: -975046108426065322}
+    m_Duration: 3.6008616780045353
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -5171341985554274914}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: 00_Sejarah
+  - m_Version: 1
+    m_Start: 3.6666666666666665
+    m_ClipIn: 0
+    m_Asset: {fileID: 7806320141980484983}
+    m_Duration: 0.6666666666666666
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -5171341985554274914}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: 00_Transisi
   m_Markers:
     m_Objects: []
   m_TrackProperties:
     volume: 1
     stereoPan: 0
     spatialBlend: 0
---- !u!114 &-4650560723246251525
+--- !u!114 &-4792839045904522482
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
+  m_Name: AnimationPlayableAsset of 00_Sejarah
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
+  m_Clip: {fileID: 4719362850174628351, guid: e0da4bb72a4fe4d4a9935c4007eaf922, type: 3}
+  m_Position: {x: 0, y: 0, z: 0}
+  m_EulerAngles: {x: 0, y: 0, z: 0}
+  m_UseTrackMatchFields: 1
+  m_MatchTargetFields: 63
+  m_RemoveStartOffset: 0
+  m_ApplyFootIK: 1
+  m_Loop: 0
+  m_Version: 1
+  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
+--- !u!114 &-4613924900668857226
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -640,7 +730,46 @@ MonoBehaviour:
   m_Loop: 0
   m_Version: 1
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
---- !u!114 &-1165389821545709212
+--- !u!114 &-3554011630785293002
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
+  m_Name: AudioPlayableAsset
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
+  m_Clip: {fileID: 8300000, guid: 797d8fd50a3c38c4688cc2382d13d70c, type: 3}
+  m_Loop: 0
+  m_bufferingTime: 0.1
+  m_ClipProperties:
+    volume: 1
+--- !u!114 &-3098721031767970578
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
+  m_Name: AnimationPlayableAsset of 00_Transisi
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
+  m_Clip: {fileID: -8206857311389296499, guid: 99b7e6a9c030b8e4b9629e2ca3cb1c75, type: 3}
+  m_Position: {x: 0, y: 0, z: 0}
+  m_EulerAngles: {x: 0, y: 0, z: 0}
+  m_UseTrackMatchFields: 1
+  m_MatchTargetFields: 63
+  m_RemoveStartOffset: 0
+  m_ApplyFootIK: 1
+  m_Loop: 0
+  m_Version: 1
+  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
+--- !u!114 &-2778862286431371917
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -657,7 +786,7 @@ MonoBehaviour:
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
---- !u!114 &-614445376185934283
+--- !u!114 &-975046108426065322
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -669,11 +798,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
   m_Name: AudioPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
-  m_Clip: {fileID: 8300000, guid: fc34869bb183fad4badca9432fc7013b, type: 3}
+  m_Clip: {fileID: 8300000, guid: 1bdfe1bf305c1b147b64257a08595109, type: 3}
   m_Loop: 0
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
+--- !u!114 &-315392526812518777
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
+  m_Name: AnimationPlayableAsset of 00_Sejarah
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
+  m_Clip: {fileID: 4719362850174628351, guid: 99b7e6a9c030b8e4b9629e2ca3cb1c75, type: 3}
+  m_Position: {x: 0, y: 0, z: 0}
+  m_EulerAngles: {x: 0, y: 0, z: 0}
+  m_UseTrackMatchFields: 1
+  m_MatchTargetFields: 63
+  m_RemoveStartOffset: 0
+  m_ApplyFootIK: 1
+  m_Loop: 0
+  m_Version: 1
+  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -732,12 +883,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
   m_Name: AudioPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
-  m_Clip: {fileID: 8300000, guid: 1d0e6e55a344c2e47819a8c5c033ff4b, type: 3}
+  m_Clip: {fileID: 8300000, guid: 01497b5c72215fd4b8f77714ae7ecbd0, type: 3}
   m_Loop: 0
   m_bufferingTime: 0.1
   m_ClipProperties:
     volume: 1
---- !u!114 &1674114709633135101
+--- !u!114 &881396808659491510
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -776,10 +927,10 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 0
+    m_Start: 4.333333333333333
     m_ClipIn: 0
     m_Asset: {fileID: -3806586376572214644}
-    m_Duration: 11.416666666666666
+    m_Duration: 10.25
     m_TimeScale: 1
     m_ParentTrack: {fileID: 2925793168363139199}
     m_EaseInDuration: 0
@@ -788,25 +939,7 @@ MonoBehaviour:
     m_BlendOutDuration: -1
     m_MixInCurve:
       serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+      m_Curve: []
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -845,7 +978,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: 01_Intro
   - m_Version: 1
-    m_Start: 11.416666666666666
+    m_Start: 14.583333333333332
     m_ClipIn: 0
     m_Asset: {fileID: 8519249208797984340}
     m_Duration: 8.125
@@ -914,7 +1047,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: 02_Bubur_Sumsum
   - m_Version: 1
-    m_Start: 19.541666666666664
+    m_Start: 22.708333333333332
     m_ClipIn: 0
     m_Asset: {fileID: 5532762367340294245}
     m_Duration: 5
@@ -983,7 +1116,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: 03_Es_Serut
   - m_Version: 1
-    m_Start: 24.541666666666664
+    m_Start: 27.708333333333332
     m_ClipIn: 0
     m_Asset: {fileID: -6896975020613099110}
     m_Duration: 11.916666666666666
@@ -1052,7 +1185,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: 04_Sirup_Susu
   - m_Version: 1
-    m_Start: 36.45833333333333
+    m_Start: 39.625
     m_ClipIn: 0
     m_Asset: {fileID: -6443458621942408881}
     m_Duration: 7
@@ -1120,6 +1253,126 @@ MonoBehaviour:
     m_PostExtrapolationTime: 0
     m_PreExtrapolationTime: 0
     m_DisplayName: 05_Selesai
+  - m_Version: 1
+    m_Start: 0
+    m_ClipIn: 0
+    m_Asset: {fileID: -4792839045904522482}
+    m_Duration: 3.6666666666666665
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 2925793168363139199}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 1
+    m_PreExtrapolationMode: 1
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: 00_Sejarah
+  - m_Version: 1
+    m_Start: 3.6666666666666665
+    m_ClipIn: 0
+    m_Asset: {fileID: 7228385906178562676}
+    m_Duration: 0.6666666666666666
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 2925793168363139199}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 1
+    m_PreExtrapolationMode: 1
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: 00_Transisi
   m_Markers:
     m_Objects: []
   m_InfiniteClipPreExtrapolation: 0
@@ -1140,7 +1393,7 @@ MonoBehaviour:
   m_OpenClipOffsetRotation: {x: 0, y: 0, z: 0, w: 1}
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
   m_ApplyOffsets: 0
---- !u!114 &3489930564597765575
+--- !u!114 &4382082580144917596
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1152,7 +1405,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
   m_Name: AudioPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
-  m_Clip: {fileID: 8300000, guid: f47cb3ac65c548644a5cd481dab06149, type: 3}
+  m_Clip: {fileID: 8300000, guid: 797d8fd50a3c38c4688cc2382d13d70c, type: 3}
   m_Loop: 0
   m_bufferingTime: 0.1
   m_ClipProperties:
@@ -1179,7 +1432,63 @@ MonoBehaviour:
   m_Loop: 0
   m_Version: 1
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
---- !u!114 &7659635397453119753
+--- !u!114 &7020841252489110675
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
+  m_Name: AudioPlayableAsset
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
+  m_Clip: {fileID: 8300000, guid: f47cb3ac65c548644a5cd481dab06149, type: 3}
+  m_Loop: 0
+  m_bufferingTime: 0.1
+  m_ClipProperties:
+    volume: 1
+--- !u!114 &7228385906178562676
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
+  m_Name: AnimationPlayableAsset of 00_Transisi
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
+  m_Clip: {fileID: -8206857311389296499, guid: e0da4bb72a4fe4d4a9935c4007eaf922, type: 3}
+  m_Position: {x: 0, y: 0, z: 0}
+  m_EulerAngles: {x: 0, y: 0, z: 0}
+  m_UseTrackMatchFields: 1
+  m_MatchTargetFields: 63
+  m_RemoveStartOffset: 0
+  m_ApplyFootIK: 1
+  m_Loop: 0
+  m_Version: 1
+  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
+--- !u!114 &7806320141980484983
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
+  m_Name: AudioPlayableAsset
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
+  m_Clip: {fileID: 0}
+  m_Loop: 0
+  m_bufferingTime: 0.1
+  m_ClipProperties:
+    volume: 1
+--- !u!114 &7874311953861740724
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1262,16 +1571,16 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 2.2916666666666665
+    m_Start: 5.833333333333333
     m_ClipIn: 0
-    m_Asset: {fileID: -8053143625453110213}
+    m_Asset: {fileID: -3554011630785293002}
     m_Duration: 0.34997732426303857
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8615739577876359482}
     m_EaseInDuration: 0
     m_EaseOutDuration: 0
     m_BlendInDuration: -1
-    m_BlendOutDuration: 0.016643990929705144
+    m_BlendOutDuration: 0.016643990929705588
     m_MixInCurve:
       serializedVersion: 2
       m_Curve:
@@ -1313,15 +1622,15 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: PisangIjo_ASMR_cut
   - m_Version: 1
-    m_Start: 2.625
+    m_Start: 6.166666666666666
     m_ClipIn: 0
-    m_Asset: {fileID: 1674114709633135101}
+    m_Asset: {fileID: 881396808659491510}
     m_Duration: 0.34997732426303857
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8615739577876359482}
     m_EaseInDuration: 0
     m_EaseOutDuration: 0
-    m_BlendInDuration: 0.016643990929705144
+    m_BlendInDuration: 0.016643990929705588
     m_BlendOutDuration: -1
     m_MixInCurve:
       serializedVersion: 2
@@ -1364,9 +1673,9 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: PisangIjo_ASMR_cut
   - m_Version: 1
-    m_Start: 3.5
+    m_Start: 7.041666666666666
     m_ClipIn: 0
-    m_Asset: {fileID: -6895504199847271924}
+    m_Asset: {fileID: 4382082580144917596}
     m_Duration: 0.34997732426303857
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8615739577876359482}
@@ -1433,9 +1742,9 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: PisangIjo_ASMR_cut
   - m_Version: 1
-    m_Start: 3.875
+    m_Start: 7.416666666666666
     m_ClipIn: 0
-    m_Asset: {fileID: -6918152102174874782}
+    m_Asset: {fileID: 8901700203005443956}
     m_Duration: 0.34997732426303857
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8615739577876359482}
@@ -1502,9 +1811,9 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: PisangIjo_ASMR_cut
   - m_Version: 1
-    m_Start: 12.125
+    m_Start: 15.291666666666666
     m_ClipIn: 0
-    m_Asset: {fileID: -1165389821545709212}
+    m_Asset: {fileID: -2778862286431371917}
     m_Duration: 1.6
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8615739577876359482}
@@ -1571,9 +1880,9 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: PisangIjo_ASMR_bubur
   - m_Version: 1
-    m_Start: 19.375
+    m_Start: 22.541666666666664
     m_ClipIn: 0
-    m_Asset: {fileID: -614445376185934283}
+    m_Asset: {fileID: -8536448860418814291}
     m_Duration: 1.3999773242630384
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8615739577876359482}
@@ -1640,9 +1949,9 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: PisangIjo_ASMR_es
   - m_Version: 1
-    m_Start: 24.291666666666664
+    m_Start: 27.458333333333332
     m_ClipIn: 0
-    m_Asset: {fileID: 3489930564597765575}
+    m_Asset: {fileID: -4613924900668857226}
     m_Duration: 2
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8615739577876359482}
@@ -1709,9 +2018,9 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: PisangIjo_ASMR_sirup
   - m_Version: 1
-    m_Start: 26.374999999999996
+    m_Start: 29.541666666666664
     m_ClipIn: 0
-    m_Asset: {fileID: 7659635397453119753}
+    m_Asset: {fileID: 7874311953861740724}
     m_Duration: 0.9
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8615739577876359482}
@@ -1760,9 +2069,9 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: PisangIjo_ASMR_sendok
   - m_Version: 1
-    m_Start: 26.374999999999996
+    m_Start: 29.541666666666664
     m_ClipIn: 0
-    m_Asset: {fileID: -4650560723246251525}
+    m_Asset: {fileID: 7020841252489110675}
     m_Duration: 2
     m_TimeScale: 1
     m_ParentTrack: {fileID: 8615739577876359482}
@@ -1816,6 +2125,23 @@ MonoBehaviour:
     volume: 1
     stereoPan: 0
     spatialBlend: 0
+--- !u!114 &8901700203005443956
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
+  m_Name: AudioPlayableAsset
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
+  m_Clip: {fileID: 8300000, guid: 797d8fd50a3c38c4688cc2382d13d70c, type: 3}
+  m_Loop: 0
+  m_bufferingTime: 0.1
+  m_ClipProperties:
+    volume: 1
 --- !u!114 &9197757862844739754
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1838,10 +2164,10 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 0
+    m_Start: 4.333333333333333
     m_ClipIn: 0
     m_Asset: {fileID: 8142357105081195271}
-    m_Duration: 11.416666666666666
+    m_Duration: 10.25
     m_TimeScale: 1
     m_ParentTrack: {fileID: 9197757862844739754}
     m_EaseInDuration: 0
@@ -1850,25 +2176,7 @@ MonoBehaviour:
     m_BlendOutDuration: -1
     m_MixInCurve:
       serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+      m_Curve: []
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -1907,7 +2215,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: 01_Intro
   - m_Version: 1
-    m_Start: 11.416666666666666
+    m_Start: 14.583333333333332
     m_ClipIn: 0
     m_Asset: {fileID: -7183001427907125755}
     m_Duration: 8.125
@@ -1976,7 +2284,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: 02_Bubur_Sumsum
   - m_Version: 1
-    m_Start: 19.541666666666664
+    m_Start: 22.708333333333332
     m_ClipIn: 0
     m_Asset: {fileID: -4341801115619851678}
     m_Duration: 5
@@ -2045,7 +2353,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: 03_Es_Serut
   - m_Version: 1
-    m_Start: 24.541666666666664
+    m_Start: 27.708333333333332
     m_ClipIn: 0
     m_Asset: {fileID: 292993270724601051}
     m_Duration: 11.916666666666666
@@ -2114,7 +2422,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: 04_Sirup_Susu
   - m_Version: 1
-    m_Start: 36.45833333333333
+    m_Start: 39.625
     m_ClipIn: 0
     m_Asset: {fileID: -4138518414594494782}
     m_Duration: 7
@@ -2182,6 +2490,126 @@ MonoBehaviour:
     m_PostExtrapolationTime: 0
     m_PreExtrapolationTime: 0
     m_DisplayName: 05_Selesai
+  - m_Version: 1
+    m_Start: 0
+    m_ClipIn: 0
+    m_Asset: {fileID: -315392526812518777}
+    m_Duration: 3.6666666666666665
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 9197757862844739754}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 1
+    m_PreExtrapolationMode: 1
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: 00_Sejarah
+  - m_Version: 1
+    m_Start: 3.6666666666666665
+    m_ClipIn: 0
+    m_Asset: {fileID: -3098721031767970578}
+    m_Duration: 0.6666666666666666
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 9197757862844739754}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 1
+    m_PreExtrapolationMode: 1
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: 00_Transisi
   m_Markers:
     m_Objects: []
   m_InfiniteClipPreExtrapolation: 0
