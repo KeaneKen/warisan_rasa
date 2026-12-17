@@ -14,7 +14,8 @@ public class SceneSizeOptimizer : EditorWindow
         if (!AssetDatabase.IsValidFolder(folder))
             AssetDatabase.CreateFolder("Assets/UI_Dhiva/Sprites", "UI_Generated");
 
-        Image[] allImages = Object.FindObjectsByType<Image>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        // Unity 6: tidak lagi memakai parameter FindObjectsSortMode
+        Image[] allImages = Object.FindObjectsByType<Image>(FindObjectsInactive.Include);
         int replacedCount = 0;
 
         foreach (Image img in allImages)

@@ -23,6 +23,7 @@ public class WarisanRasaUIController : MonoBehaviour
     public string namaSceneAR = "ARCameraScene";
 
     private FoodDatabase database;
+    private readonly string[] pasporIds = { "coto", "konro", "jalangkote", "pisang_ijo", "pisang_epe" };
 
     private void Awake()
     {
@@ -41,7 +42,6 @@ public class WarisanRasaUIController : MonoBehaviour
 
     private void OnEnable()
     {
-        // Pastikan setiap kali kembali ke Home, angka & bar langsung sinkron dengan Pasport
         if (database == null)
             database = Resources.Load<FoodDatabase>(FoodDatabase.ResourceName);
         UpdateRiwayatScanState();
@@ -62,6 +62,18 @@ public class WarisanRasaUIController : MonoBehaviour
         if (panelPaspor != null) panelPaspor.SetActive(true);
     }
 
+    private int HitungJumlahDicentang()
+    {
+        int count = 0;
+        foreach (string id in pasporIds)
+        {
+            if (PlayerPrefs.GetInt("paspor_" + id, 0) == 1)
+                count++;
+        }
+        return count;
+    }
+
+    // Riwayat Scan tetap terpisah (sinkron dengan menu Scan / PassportStorage, bukan centang Pasport)
     public void UpdateRiwayatScanState()
     {
         int jumlahDicicip = (database != null) ? PassportStorage.CountEaten(database) : 0;
@@ -79,12 +91,11 @@ public class WarisanRasaUIController : MonoBehaviour
         }
     }
 
+    // Progres "X dari 5" & Progress Bar sinkron dengan centang/un-centang di halaman Pasport
     public void UpdateProgresPaspor()
     {
-        int total = (database != null && database.foods != null && database.foods.Count > 0)
-            ? database.foods.Count
-            : 5;
-        int jumlah = (database != null) ? Mathf.Clamp(PassportStorage.CountEaten(database), 0, total) : 0;
+        int total = pasporIds.Length;
+        int jumlah = Mathf.Clamp(HitungJumlahDicentang(), 0, total);
         string label = $"{jumlah} dari {total}";
 
         if (txtCountPaspor != null)
@@ -121,6 +132,12 @@ public class WarisanRasaUIController : MonoBehaviour
     public void ResetSemuaData()
     {
         PassportStorage.ResetAll();
+        foreach (string id in pasporIds)
+        {
+            PlayerPrefs.DeleteKey("paspor_" + id);
+        }
+        PlayerPrefs.Save();
+
         UpdateRiwayatScanState();
         UpdateProgresPaspor();
         Debug.Log("Semua status paspor berhasil di-reset ke 0.");
