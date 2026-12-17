@@ -1,135 +1,128 @@
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-
-[System.Serializable]
-public class MakananData
-{
-    public string id;
-    public string nama;
-    public string asalDaerah;
-    public string kategori;
-    [TextArea(3, 6)] public string deskripsi;
-    public Sprite gambar;
-    public bool sudahDiscan;
-}
+using TMPro;
 
 public class WarisanRasaUIController : MonoBehaviour
 {
-    [Header("Panel halaman")]
-    public GameObject panelSplash;
+    [Header("Panel Utama")]
     public GameObject panelHome;
-    public GameObject panelDaftarMakanan;
-    public GameObject panelDetailMakanan;
     public GameObject panelPaspor;
     public GameObject bottomNavBar;
 
-    [Header("Elemen detail")]
-    public Image detailGambar;
-    public Text detailNamaText;
-    public Text detailAsalText;
-    public Text detailDeskripsiText;
-    public Text detailStatusText;
+    [Header("State Riwayat Scan")]
+    public GameObject emptyStateRiwayat;
+    public GameObject scrollPasportKuliner;
 
-    [Header("Data kuliner")]
-    public List<MakananData> daftarMakanan = new List<MakananData>();
+    [Header("Progres Pasport Kuliner")]
+    public RectTransform progressFillPaspor;
+    public TextMeshProUGUI txtCountPaspor;
+    public Text txtCountPasporLegacy; // Untuk Label_Count yang pakai UI.Text biasa
+
+    [Header("Nama Scene Kamera AR (Opsional)")]
+    public string namaSceneAR = "ARCameraScene";
+
+    private FoodDatabase database;
+
+    private void Awake()
+    {
+        database = Resources.Load<FoodDatabase>(FoodDatabase.ResourceName);
+        if (database == null)
+        {
+            Debug.LogWarning("FoodDatabase tidak ditemukan di Resources!");
+        }
+    }
 
     private void Start()
     {
-        if (daftarMakanan == null || daftarMakanan.Count == 0)
-            IsiDataDummyDefault();
-
-        if (panelHome != null)
-            BukaHalamanHome();
+        UpdateRiwayatScanState();
+        UpdateProgresPaspor();
     }
 
-    private void IsiDataDummyDefault()
+    private void OnEnable()
     {
-        daftarMakanan = new List<MakananData>
-        {
-            new MakananData { id="pisang_epe", nama="Pisang Epe", asalDaerah="Makassar, Sulawesi Selatan",
-                kategori="Jajanan Tradisional", deskripsi="Pisang kepok dibakar, dipipihkan, lalu disiram saus gula merah khas Makassar.", sudahDiscan=true },
-            new MakananData { id="pisang_ijo", nama="Es Pisang Ijo", asalDaerah="Makassar, Sulawesi Selatan",
-                kategori="Hidangan Penutup", deskripsi="Pisang dibalut adonan tepung beras berwarna hijau pandan, disajikan dengan bubur sumsum.", sudahDiscan=true },
-            new MakananData { id="coto_makassar", nama="Coto Makassar", asalDaerah="Makassar, Sulawesi Selatan",
-                kategori="Hidangan Utama", deskripsi="Hidangan berkuah rempah dengan potongan daging sapi dan kacang tanah sangrai.", sudahDiscan=true },
-            new MakananData { id="jalangkote", nama="Jalangkote", asalDaerah="Makassar, Sulawesi Selatan",
-                kategori="Kudapan", deskripsi="Pastel khas Makassar dengan isian sayuran dan daging, dinikmati bersama sambal cair.", sudahDiscan=false },
-            new MakananData { id="pallubasa", nama="Pallubasa", asalDaerah="Makassar, Sulawesi Selatan",
-                kategori="Hidangan Utama", deskripsi="Olahan daging sapi berkuah rempah dengan taburan kelapa sangrai.", sudahDiscan=false }
-        };
-    }
-
-    private void SembunyikanSemuaPanel()
-    {
-        if (panelSplash != null) panelSplash.SetActive(false);
-        if (panelHome != null) panelHome.SetActive(false);
-        if (panelDaftarMakanan != null) panelDaftarMakanan.SetActive(false);
-        if (panelDetailMakanan != null) panelDetailMakanan.SetActive(false);
-        if (panelPaspor != null) panelPaspor.SetActive(false);
-    }
-
-    public void BukaHalamanSplash()
-    {
-        SembunyikanSemuaPanel();
-        if (panelSplash != null) panelSplash.SetActive(true);
-        if (bottomNavBar != null) bottomNavBar.SetActive(false);
+        // Pastikan setiap kali kembali ke Home, angka & bar langsung sinkron dengan Pasport
+        if (database == null)
+            database = Resources.Load<FoodDatabase>(FoodDatabase.ResourceName);
+        UpdateRiwayatScanState();
+        UpdateProgresPaspor();
     }
 
     public void BukaHalamanHome()
     {
-        SembunyikanSemuaPanel();
         if (panelHome != null) panelHome.SetActive(true);
-        if (bottomNavBar != null) bottomNavBar.SetActive(true);
-    }
-
-    public void BukaHalamanDaftarMakanan()
-    {
-        SembunyikanSemuaPanel();
-        if (panelDaftarMakanan != null) panelDaftarMakanan.SetActive(true);
-        if (bottomNavBar != null) bottomNavBar.SetActive(true);
+        if (panelPaspor != null) panelPaspor.SetActive(false);
+        UpdateRiwayatScanState();
+        UpdateProgresPaspor();
     }
 
     public void BukaHalamanPaspor()
     {
-        SembunyikanSemuaPanel();
+        if (panelHome != null) panelHome.SetActive(false);
         if (panelPaspor != null) panelPaspor.SetActive(true);
-        if (bottomNavBar != null) bottomNavBar.SetActive(true);
     }
 
-    public void BukaDetailMakanan(int index)
+    public void UpdateRiwayatScanState()
     {
-        if (daftarMakanan == null || index < 0 || index >= daftarMakanan.Count) return;
+        int jumlahDicicip = (database != null) ? PassportStorage.CountEaten(database) : 0;
+        bool adaRiwayat = jumlahDicicip > 0;
 
-        MakananData data = daftarMakanan[index];
-        SembunyikanSemuaPanel();
-        if (panelDetailMakanan != null) panelDetailMakanan.SetActive(true);
-        if (bottomNavBar != null) bottomNavBar.SetActive(false);
-
-        if (detailNamaText != null) detailNamaText.text = data.nama;
-        if (detailAsalText != null) detailAsalText.text = data.asalDaerah;
-        if (detailDeskripsiText != null) detailDeskripsiText.text = data.deskripsi;
-        if (detailGambar != null)
+        if (emptyStateRiwayat != null)
         {
-            detailGambar.sprite = data.gambar;
-            detailGambar.preserveAspect = true;
-            detailGambar.enabled = data.gambar != null;
+            emptyStateRiwayat.SetActive(!adaRiwayat);
+            if (scrollPasportKuliner != null)
+                scrollPasportKuliner.SetActive(adaRiwayat);
         }
-        if (detailStatusText != null)
-            detailStatusText.text = data.sudahDiscan ? "Sudah tercatat di paspor" : "Belum di-scan";
+        else if (scrollPasportKuliner != null)
+        {
+            scrollPasportKuliner.SetActive(true);
+        }
+    }
+
+    public void UpdateProgresPaspor()
+    {
+        int total = (database != null && database.foods != null && database.foods.Count > 0)
+            ? database.foods.Count
+            : 5;
+        int jumlah = (database != null) ? Mathf.Clamp(PassportStorage.CountEaten(database), 0, total) : 0;
+        string label = $"{jumlah} dari {total}";
+
+        if (txtCountPaspor != null)
+            txtCountPaspor.text = label;
+
+        if (txtCountPasporLegacy != null)
+            txtCountPasporLegacy.text = label;
+
+        if (progressFillPaspor != null)
+        {
+            float ratio = Mathf.Clamp01(jumlah / (float)total);
+            progressFillPaspor.anchorMin = new Vector2(0f, 0f);
+            progressFillPaspor.anchorMax = new Vector2(ratio, 1f);
+            progressFillPaspor.offsetMin = Vector2.zero;
+            progressFillPaspor.offsetMax = Vector2.zero;
+        }
     }
 
     public void BukaKameraAR()
     {
-        Debug.Log("[Warisan Rasa] Tombol Scan ditekan. Hubungkan fungsi ini ke scene AR tim.");
+        Debug.Log("Tombol Scan Kartu Sekarang ditekan!");
+
+        if (!string.IsNullOrEmpty(namaSceneAR) && Application.CanStreamedLevelBeLoaded(namaSceneAR))
+        {
+            SceneManager.LoadScene(namaSceneAR);
+        }
+        else
+        {
+            Debug.LogWarning($"Scene '{namaSceneAR}' belum ada di Build Settings.");
+        }
     }
 
-    public int HitungKulinerTerkumpul()
+    [ContextMenu("Reset Semua Status Paspor")]
+    public void ResetSemuaData()
     {
-        if (daftarMakanan == null) return 0;
-        int total = 0;
-        foreach (MakananData item in daftarMakanan)
-            if (item != null && item.sudahDiscan) total++;
-        return total;
+        PassportStorage.ResetAll();
+        UpdateRiwayatScanState();
+        UpdateProgresPaspor();
+        Debug.Log("Semua status paspor berhasil di-reset ke 0.");
     }
 }

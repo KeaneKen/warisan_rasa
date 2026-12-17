@@ -1,13 +1,12 @@
 #if UNITY_EDITOR
 using UnityEditor;
-using UnityEditor.Events;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PasportSectionExactFixer : EditorWindow
+public class RiwayatScanSectionFixer : EditorWindow
 {
-    [MenuItem("Warisan Rasa/5. Presisikan Pasport Kuliner & Kartu")]
-    public static void BuildExactPasportSection()
+    [MenuItem("Warisan Rasa/5. Presisikan Riwayat Scan & Kartu (Revisi Figma)")]
+    public static void BuildExactRiwayatScanSection()
     {
         GameObject canvasObj = GameObject.Find("Canvas_WarisanRasa");
         if (canvasObj == null)
@@ -29,54 +28,73 @@ public class PasportSectionExactFixer : EditorWindow
         HapusChildJikaAda(bodySheet, "Section_Title_Sprite");
         HapusChildJikaAda(bodySheet, "Btn_LihatSemua");
         HapusChildJikaAda(bodySheet, "Scroll_PasportKuliner");
+        HapusChildJikaAda(bodySheet, "EmptyState_Riwayat");
 
-        Sprite spPasportText = CariSprite("Pasport Kuliner", "Assets/UI_Dhiva/Sprites/Font");
-        Sprite spKonro       = CariSprite("konro",           "Assets/UI_Dhiva/Sprites/Makanan");
-        Sprite spPisangEpe   = CariSprite("pisang epe",      "Assets/UI_Dhiva/Sprites/Makanan");
-        Sprite spPisangIjo   = CariSprite("pisang ijo",      "Assets/UI_Dhiva/Sprites/Makanan");
-        Sprite spCoto        = CariSprite("coto",            "Assets/UI_Dhiva/Sprites/Makanan");
-        Sprite spJalangkote  = CariSprite("Jalangkote",      "Assets/UI_Dhiva/Sprites/Makanan");
+        // Muat Aset Sprite Font & Ikon Empty State
+        Sprite spRiwayatText  = CariSprite("Riwayat Scan",      "Assets/UI_Dhiva/Sprites/Font");
+        Sprite spEmptyRiwayat = CariSprite("belum ada riwayat", "Assets/UI_Dhiva/Sprites/Ikon");
+        Sprite spKonro        = CariSprite("konro",             "Assets/UI_Dhiva/Sprites/Makanan");
+        Sprite spPisangEpe    = CariSprite("pisang epe",        "Assets/UI_Dhiva/Sprites/Makanan");
+        Sprite spPisangIjo    = CariSprite("pisang ijo",        "Assets/UI_Dhiva/Sprites/Makanan");
+        Sprite spCoto         = CariSprite("coto",              "Assets/UI_Dhiva/Sprites/Makanan");
+        Sprite spJalangkote   = CariSprite("Jalangkote",        "Assets/UI_Dhiva/Sprites/Makanan");
 
+        // Palet Warna Persis Revisi Figma
         Color colPutihKartu  = new Color(1.00f, 1.00f, 1.00f, 1f); // #FFFFFF
         Color colBorder      = new Color(0.91f, 0.62f, 0.44f, 1f); // #E89F71
         Color colTeksJudul   = new Color(0.14f, 0.10f, 0.08f, 1f); // #241A14
         Color colTeksDesk    = new Color(0.24f, 0.20f, 0.17f, 1f); // #3D332B
-        Color colOranyeTeks  = new Color(0.84f, 0.43f, 0.24f, 1f); // #D66E3D
 
+        // Sprite resolusi tinggi 512px agar outline foto & kartu 100% mulus dan seragam
         Sprite spCardFill = BuatRoundedSprite(512, 512, 46);
-        Sprite spRingCard = BuatRoundedBorderSprite(512, 512, 46, 6); // Ketebalan outline
+        Sprite spRingCard = BuatRoundedBorderSprite(512, 512, 46, 6);
         Sprite spPhoto    = BuatRoundedSprite(512, 512, 38);
         Sprite spRingFoto = BuatRoundedBorderSprite(512, 512, 38, 6);
 
-        // 1. Header Section: "PASPORT KULINER" & "Lihat semua"
-        if (spPasportText != null)
+        // 1. Header Section: Hanya Sprite "RIWAYAT SCAN"
+        if (spRiwayatText != null)
         {
             GameObject titleObj = new GameObject("Section_Title_Sprite");
             titleObj.transform.SetParent(bodySheet, false);
             RectTransform rtTitle = titleObj.AddComponent<RectTransform>();
-            SetTopAnchor(rtTitle, new Vector2(-215f, -345f), new Vector2(510f, 46f));
+            SetTopAnchor(rtTitle, new Vector2(-245f, -345f), new Vector2(450f, 46f));
             Image imgTitle = titleObj.AddComponent<Image>();
-            imgTitle.sprite = spPasportText;
+            imgTitle.sprite = spRiwayatText;
             imgTitle.preserveAspect = true;
             imgTitle.raycastTarget = false;
         }
         else
         {
-            BuatTeksTop(bodySheet, "Section_Title", "PASPORT KULINER", 42, FontStyle.Bold, colTeksJudul, new Vector2(-195f, -345f), new Vector2(550f, 56f), TextAnchor.MiddleLeft);
+            BuatTeksTop(bodySheet, "Section_Title", "RIWAYAT SCAN", 42, FontStyle.Bold, colTeksJudul, new Vector2(-195f, -345f), new Vector2(550f, 56f), TextAnchor.MiddleLeft);
         }
 
-        GameObject btnLihatObj = new GameObject("Btn_LihatSemua");
-        btnLihatObj.transform.SetParent(bodySheet, false);
-        RectTransform rtLihat = btnLihatObj.AddComponent<RectTransform>();
-        SetTopAnchor(rtLihat, new Vector2(355f, -345f), new Vector2(230f, 56f));
-        Image imgLihat = btnLihatObj.AddComponent<Image>();
-        imgLihat.color = new Color(1f, 1f, 1f, 0f);
-        Button btnLihat = btnLihatObj.AddComponent<Button>();
-        BuatTeks(btnLihatObj.transform, "Text", "Lihat semua", 30, FontStyle.Bold, colOranyeTeks, Vector2.zero, new Vector2(230f, 56f), TextAnchor.MiddleRight);
-        if (controller != null)
-            UnityEventTools.AddPersistentListener(btnLihat.onClick, controller.BukaHalamanDaftarMakanan);
+        // 2. Empty State: Menggunakan ikon "belum ada riwayat.png"
+        GameObject emptyObj = new GameObject("EmptyState_Riwayat");
+        emptyObj.transform.SetParent(bodySheet, false);
+        RectTransform rtEmpty = emptyObj.AddComponent<RectTransform>();
+        SetTopAnchor(rtEmpty, new Vector2(0f, -720f), new Vector2(900f, 520f));
 
-        // 2. Horizontal ScrollView Kartu Makanan
+        GameObject imgEmptyObj = new GameObject("Ilustrasi_Empty");
+        imgEmptyObj.transform.SetParent(emptyObj.transform, false);
+        RectTransform rtImgEmpty = imgEmptyObj.AddComponent<RectTransform>();
+        rtImgEmpty.anchoredPosition = new Vector2(0f, 20f);
+        rtImgEmpty.sizeDelta = new Vector2(680f, 440f);
+        Image imgEmpty = imgEmptyObj.AddComponent<Image>();
+        imgEmpty.preserveAspect = true;
+        imgEmpty.raycastTarget = false;
+        if (spEmptyRiwayat != null)
+        {
+            imgEmpty.sprite = spEmptyRiwayat;
+            imgEmpty.color = Color.white;
+        }
+        else
+        {
+            imgEmpty.sprite = spCardFill;
+            imgEmpty.type = Image.Type.Sliced;
+            imgEmpty.color = new Color(0.91f, 0.62f, 0.44f, 0.15f);
+        }
+
+        // 3. Filled State: Horizontal ScrollView 5 Kartu Makanan
         GameObject scrollObj = new GameObject("Scroll_PasportKuliner");
         scrollObj.transform.SetParent(bodySheet, false);
         RectTransform rtScroll = scrollObj.AddComponent<RectTransform>();
@@ -145,13 +163,7 @@ public class PasportSectionExactFixer : EditorWindow
 
         for (int i = 0; i < judulKartu.Length; i++)
         {
-            // Ukuran kartu diperbesar menjadi 456 x 670 agar ruang bawah terisi proporsional
             GameObject card = BuatKotakRounded(content.transform, "Card_Kuliner_" + (i + 1), colPutihKartu, spCardFill, Vector2.zero, new Vector2(456f, 670f));
-
-            Button cardBtn = card.AddComponent<Button>();
-            cardBtn.transition = Selectable.Transition.None;
-            if (controller != null)
-                UnityEventTools.AddIntPersistentListener(cardBtn.onClick, controller.BukaDetailMakanan, i);
 
             GameObject photoMask = BuatKotakRounded(card.transform, "Photo_Rounded_Frame", Color.white, spPhoto, new Vector2(0f, 88f), new Vector2(400f, 430f));
             photoMask.GetComponent<Image>().raycastTarget = false;
@@ -193,12 +205,27 @@ public class PasportSectionExactFixer : EditorWindow
         rtContent.anchoredPosition = Vector2.zero;
         sr.horizontalNormalizedPosition = 0f;
 
+        // Default awal: Empty State aktif
+        emptyObj.SetActive(true);
+        scrollObj.SetActive(false);
+
+        // Hubungkan otomatis kedua state ke WarisanRasaUIController
+        if (controller != null)
+        {
+            SerializedObject so = new SerializedObject(controller);
+            SerializedProperty propEmpty  = so.FindProperty("emptyStateRiwayat");
+            SerializedProperty propScroll = so.FindProperty("scrollPasportKuliner");
+            if (propEmpty != null)  propEmpty.objectReferenceValue  = emptyObj;
+            if (propScroll != null) propScroll.objectReferenceValue = scrollObj;
+            so.ApplyModifiedProperties();
+        }
+
         Transform navTr = canvasObj.transform.Find("Bottom_NavBar");
         if (navTr != null) navTr.SetAsLastSibling();
 
         EditorUtility.SetDirty(bodySheet.gameObject);
-        Selection.activeGameObject = scrollObj;
-        Debug.Log("5 card Pasport Kuliner berhasil diperbesar & outline kartu/foto disamakan persis (#E89F71)!");
+        Selection.activeGameObject = emptyObj;
+        Debug.Log("RIWAYAT SCAN selesai! Empty State menggunakan ikon 'belum ada riwayat.png', 5 Kartu siap muncul setelah scan.");
     }
 
     private static void HapusChildJikaAda(Transform parent, string name)

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: fdf409a1560814a8ebfaf6aed139e3c7
+guid: b1aedc42ec9c84732bb00a59182782a7
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5757971039659094968
-    second: Warisan Rasa_0
+      213: 8820551390556916668
+    second: Extracted_Card_Kuliner_3_512x512_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -42,17 +42,17 @@ TextureImporter:
     mipBias: 0
     wrapU: 1
     wrapV: 1
-    wrapW: 0
+    wrapW: 1
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
-  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteBorder: {x: 46, y: 46, z: 46, w: 46}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -141,13 +141,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Warisan Rasa_0
+      name: Extracted_Card_Kuliner_3_512x512_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 936
-        height: 94
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,8 +156,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 84c0222b8d39710b0800000000000000
-      internalID: -5757971039659094968
+      spriteID: cbb0935a1c4e86a70800000000000000
+      internalID: 8820551390556916668
       vertices: []
       indices: 
       edges: []
@@ -166,7 +166,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -176,7 +176,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Warisan Rasa_0: -5757971039659094968
+      Extracted_Card_Kuliner_3_512x512_0: 8820551390556916668
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
