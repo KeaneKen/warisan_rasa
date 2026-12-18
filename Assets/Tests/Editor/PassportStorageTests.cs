@@ -6,6 +6,7 @@ using UnityEngine;
 public class PassportStorageTests
 {
     const string KeyPrefix = "paspor.";
+    const string ScanKeyPrefix = "scan.";
     const string DateKeySuffix = ".tanggal";
 
     FoodDatabase database;
@@ -17,6 +18,26 @@ public class PassportStorageTests
         return KeyPrefix + id + DateKeySuffix;
     }
 
+    static string ScanKey(string id)
+    {
+        return ScanKeyPrefix + id;
+    }
+
+    static string ScanDateKey(string id)
+    {
+        return ScanKeyPrefix + id + DateKeySuffix;
+    }
+
+    static string[] StatusKeysOf(string id)
+    {
+        return new[] { KeyPrefix + id, ScanKey(id) };
+    }
+
+    static string[] DateKeysOf(string id)
+    {
+        return new[] { DateKey(id), ScanDateKey(id) };
+    }
+
     [SetUp]
     public void SaveAndClearPassport()
     {
@@ -26,19 +47,23 @@ public class PassportStorageTests
 
         foreach (FoodData food in database.foods)
         {
-            string key = KeyPrefix + food.id;
-            if (PlayerPrefs.HasKey(key))
+            foreach (string key in StatusKeysOf(food.id))
             {
-                savedValues[key] = PlayerPrefs.GetInt(key);
+                if (PlayerPrefs.HasKey(key))
+                {
+                    savedValues[key] = PlayerPrefs.GetInt(key);
+                }
+                PlayerPrefs.DeleteKey(key);
             }
-            PlayerPrefs.DeleteKey(key);
 
-            string dateKey = DateKey(food.id);
-            if (PlayerPrefs.HasKey(dateKey))
+            foreach (string dateKey in DateKeysOf(food.id))
             {
-                savedDates[dateKey] = PlayerPrefs.GetString(dateKey);
+                if (PlayerPrefs.HasKey(dateKey))
+                {
+                    savedDates[dateKey] = PlayerPrefs.GetString(dateKey);
+                }
+                PlayerPrefs.DeleteKey(dateKey);
             }
-            PlayerPrefs.DeleteKey(dateKey);
         }
     }
 
@@ -47,18 +72,22 @@ public class PassportStorageTests
     {
         foreach (FoodData food in database.foods)
         {
-            string key = KeyPrefix + food.id;
-            PlayerPrefs.DeleteKey(key);
-            if (savedValues.TryGetValue(key, out int savedValue))
+            foreach (string key in StatusKeysOf(food.id))
             {
-                PlayerPrefs.SetInt(key, savedValue);
+                PlayerPrefs.DeleteKey(key);
+                if (savedValues.TryGetValue(key, out int savedValue))
+                {
+                    PlayerPrefs.SetInt(key, savedValue);
+                }
             }
 
-            string dateKey = DateKey(food.id);
-            PlayerPrefs.DeleteKey(dateKey);
-            if (savedDates.TryGetValue(dateKey, out string savedDate))
+            foreach (string dateKey in DateKeysOf(food.id))
             {
-                PlayerPrefs.SetString(dateKey, savedDate);
+                PlayerPrefs.DeleteKey(dateKey);
+                if (savedDates.TryGetValue(dateKey, out string savedDate))
+                {
+                    PlayerPrefs.SetString(dateKey, savedDate);
+                }
             }
         }
 
@@ -246,6 +275,105 @@ public class PassportStorageTests
         {
             Assert.IsFalse(PlayerPrefs.HasKey(DateKey(food.id)), $"{food.id} still has an eaten date.");
             Assert.IsNull(PassportStorage.GetEatenDate(food.id));
+        }
+    }
+
+    [Test]
+    public void HasScanned_BeforeMarking_IsFalse()
+    {
+        Assert.IsFalse(PassportStorage.HasScanned("coto"));
+    }
+
+    [Test]
+    public void MarkAsScanned_ThenHasScanned_IsTrue()
+    {
+        PassportStorage.MarkAsScanned("coto");
+
+        Assert.IsTrue(PassportStorage.HasScanned("coto"));
+    }
+
+    [Test]
+    public void MarkAsScanned_DoesNotMarkAsEaten()
+    {
+        PassportStorage.MarkAsScanned("coto");
+
+        Assert.IsFalse(PassportStorage.HasEaten("coto"));
+        Assert.IsFalse(PlayerPrefs.HasKey(KeyPrefix + "coto"));
+        Assert.IsFalse(PlayerPrefs.HasKey(DateKey("coto")));
+    }
+
+    [Test]
+    public void MarkAsEaten_DoesNotMarkAsScanned()
+    {
+        PassportStorage.MarkAsEaten("coto");
+
+        Assert.IsFalse(PassportStorage.HasScanned("coto"));
+    }
+
+    [Test]
+    public void MarkAsScanned_SavesTodayAsScanDate()
+    {
+        PassportStorage.MarkAsScanned("coto");
+
+        Assert.AreEqual(DateTime.Today.ToString("yyyy-MM-dd"), PlayerPrefs.GetString(ScanDateKey("coto")));
+    }
+
+    [Test]
+    public void MarkAsScanned_CalledAgain_KeepsFirstDate()
+    {
+        PassportStorage.MarkAsScanned("coto");
+        PlayerPrefs.SetString(ScanDateKey("coto"), "2026-08-17");
+
+        PassportStorage.MarkAsScanned("coto");
+
+        Assert.AreEqual("2026-08-17", PlayerPrefs.GetString(ScanDateKey("coto")));
+    }
+
+    [Test]
+    public void CountScanned_CountsOnlyScannedFoods()
+    {
+        PassportStorage.MarkAsScanned("coto");
+        PassportStorage.MarkAsScanned("konro");
+        PassportStorage.MarkAsEaten("jalangkote");
+
+        Assert.AreEqual(2, PassportStorage.CountScanned(database));
+    }
+
+    [Test]
+    public void GetScannedFoods_NothingScanned_IsEmpty()
+    {
+        List<FoodData> scannedFoods = PassportStorage.GetScannedFoods(database);
+
+        Assert.AreEqual(0, scannedFoods.Count);
+    }
+
+    [Test]
+    public void GetScannedFoods_FollowsDatabaseOrder_NotScanOrder()
+    {
+        for (int index = database.foods.Count - 1; index >= 0; index--)
+        {
+            PassportStorage.MarkAsScanned(database.foods[index].id);
+        }
+
+        List<FoodData> scannedFoods = PassportStorage.GetScannedFoods(database);
+
+        CollectionAssert.AreEqual(database.foods, scannedFoods);
+    }
+
+    [Test]
+    public void ResetAll_DeletesScanStatusAndDates()
+    {
+        foreach (FoodData food in database.foods)
+        {
+            PassportStorage.MarkAsScanned(food.id);
+        }
+
+        PassportStorage.ResetAll();
+
+        foreach (FoodData food in database.foods)
+        {
+            Assert.IsFalse(PassportStorage.HasScanned(food.id), $"{food.id} is still marked as scanned.");
+            Assert.IsFalse(PlayerPrefs.HasKey(ScanDateKey(food.id)), $"{food.id} still has a scan date.");
         }
     }
 }
