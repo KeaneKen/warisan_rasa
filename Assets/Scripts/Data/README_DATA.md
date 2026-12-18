@@ -85,4 +85,5 @@ void Update()
 | `PassportStorage.MarkAsEaten("coto")` | Dipanggil tombol "Sudah makan" |
 | `PassportStorage.HasEaten("coto")` | `true` kalau sudah ditandai |
 | `PassportStorage.CountEaten(database)` | Jumlah makanan yang sudah dimakan, misalnya "2 dari 5" |
+| `PassportStorage.GetEatenFoods(database)` | `List<FoodData>` yang sudah dimakan, urut seperti `database.foods` |
 | `PassportStorage.ResetAll()` | Menghapus semua status paspor |

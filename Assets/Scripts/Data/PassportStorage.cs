@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public static class PassportStorage
@@ -42,5 +43,20 @@ public static class PassportStorage
         }
 
         return count;
+    }
+
+    public static List<FoodData> GetEatenFoods(FoodDatabase database)
+    {
+        List<FoodData> eatenFoods = new List<FoodData>();
+
+        foreach (FoodData food in database.foods)
+        {
+            if (HasEaten(food.id))
+            {
+                eatenFoods.Add(food);
+            }
+        }
+
+        return eatenFoods;
     }
 }

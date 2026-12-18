@@ -66,6 +66,53 @@ public class PassportStorageTests
     }
 
     [Test]
+    public void GetEatenFoods_NothingEaten_IsEmpty()
+    {
+        List<FoodData> eatenFoods = PassportStorage.GetEatenFoods(database);
+
+        Assert.AreEqual(0, eatenFoods.Count);
+    }
+
+    [Test]
+    public void GetEatenFoods_SomeEaten_ReturnsOnlyThoseFoods()
+    {
+        PassportStorage.MarkAsEaten("coto");
+        PassportStorage.MarkAsEaten("pisang_ijo");
+
+        List<FoodData> eatenFoods = PassportStorage.GetEatenFoods(database);
+
+        Assert.AreEqual(2, eatenFoods.Count);
+        Assert.AreEqual("coto", eatenFoods[0].id);
+        Assert.AreEqual("pisang_ijo", eatenFoods[1].id);
+    }
+
+    [Test]
+    public void GetEatenFoods_AllEaten_ReturnsEveryFood()
+    {
+        foreach (FoodData food in database.foods)
+        {
+            PassportStorage.MarkAsEaten(food.id);
+        }
+
+        List<FoodData> eatenFoods = PassportStorage.GetEatenFoods(database);
+
+        Assert.AreEqual(database.foods.Count, eatenFoods.Count);
+    }
+
+    [Test]
+    public void GetEatenFoods_FollowsDatabaseOrder_NotMarkingOrder()
+    {
+        for (int index = database.foods.Count - 1; index >= 0; index--)
+        {
+            PassportStorage.MarkAsEaten(database.foods[index].id);
+        }
+
+        List<FoodData> eatenFoods = PassportStorage.GetEatenFoods(database);
+
+        CollectionAssert.AreEqual(database.foods, eatenFoods);
+    }
+
+    [Test]
     public void ResetAll_MakesEveryFoodNotEaten()
     {
         foreach (FoodData food in database.foods)
