@@ -83,6 +83,56 @@ void Update()
 | Fungsi | Kegunaan |
 |---|---|
 | `PassportStorage.MarkAsEaten("coto")` | Dipanggil tombol "Sudah makan" |
+| `PassportStorage.UnmarkAsEaten("coto")` | Membatalkan status dan menghapus tanggalnya |
 | `PassportStorage.HasEaten("coto")` | `true` kalau sudah ditandai |
 | `PassportStorage.CountEaten(database)` | Jumlah makanan yang sudah dimakan, misalnya "2 dari 5" |
-| `PassportStorage.ResetAll()` | Menghapus semua status paspor |
+| `PassportStorage.GetEatenFoods(database)` | `List<FoodData>` yang sudah dimakan, urut seperti `database.foods` |
+| `PassportStorage.GetEatenDate("coto")` | `DateTime?` hari pertama ditandai. `null` kalau belum dimakan atau tanggal tidak ada |
+| `PassportStorage.GetEatenDateText("coto")` | Tanggal untuk layar, misalnya "17 Desember 2026". String kosong kalau belum |
+| `PassportStorage.ResetAll()` | Menghapus semua status dan tanggal paspor |
+
+Kunci di `PlayerPrefs`:
+
+- `paspor.<id>` berisi `1` kalau sudah dimakan.
+- `paspor.<id>.tanggal` berisi tanggal pertama, format `yyyy-MM-dd`. `MarkAsEaten` tidak menimpa tanggal yang sudah ada.
+
+Jangan menulis kunci ini langsung dari script lain. Pakai fungsi di atas.
+
+### Contoh kartu paspor
+
+```csharp
+FoodDatabase database = Resources.Load<FoodDatabase>(FoodDatabase.ResourceName);
+
+foreach (FoodData food in database.foods)
+{
+    bool hasEaten = PassportStorage.HasEaten(food.id);
+
+    nameText.text = food.displayName;
+    descriptionText.text = food.shortDescription;
+    statusText.text = hasEaten ? "Sudah dicicipi" : "Belum dicicipi";
+    dateText.text = PassportStorage.GetEatenDateText(food.id);
+    dateText.gameObject.SetActive(hasEaten);
+}
+```
+
+Progres "X dari 5" memakai `PassportStorage.CountEaten(database)` dan `database.foods.Count`.
+
+### Contoh toggle badge
+
+```csharp
+void OnBadgeClicked(FoodData food)
+{
+    if (PassportStorage.HasEaten(food.id))
+    {
+        PassportStorage.UnmarkAsEaten(food.id);
+    }
+    else
+    {
+        PassportStorage.MarkAsEaten(food.id);
+    }
+
+    RefreshCard(food);
+}
+```
+
+Kalau dibatalkan lalu ditandai lagi, tanggalnya menjadi tanggal hari itu.
