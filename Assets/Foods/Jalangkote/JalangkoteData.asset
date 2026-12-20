@@ -15,7 +15,7 @@ MonoBehaviour:
   id: jalangkote
   displayName: Jalangkote
   shortDescription: Kue goreng khas Makassar dan Bugis berisi sayur dan telur rebus, dimakan dengan sambal cuka. Namanya berarti jalan sambil berteriak.
-  thumbnail: {fileID: 0}
+  thumbnail: {fileID: 21300000, guid: aa3152b2f9c56478b804ef5fcac17db0, type: 3}
   ingredients:
   - bihun
   - kentang

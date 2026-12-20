@@ -61,7 +61,7 @@ Kedua script ini tidak ada di folder `Data`. Masing-masing punya assembly sendir
 | `id` | ID tetap: `coto`, `konro`, `jalangkote`, `pisang_ijo`, `pisang_epe`. Jangan diubah, karena dipakai sebagai kunci paspor |
 | `displayName` | Nama yang tampil di layar |
 | `shortDescription` | Deskripsi singkat |
-| `thumbnail` | Gambar kecil (Sprite). Masih kosong |
+| `thumbnail` | Gambar kecil (Sprite). Foto dari `Assets/UI_Dhiva/Sprites/Makanan/` |
 | `ingredients` | Daftar bahan |
 | `steps` | Daftar `FoodStep`, urut sesuai Timeline |
 | `view3DSceneName` | Nama scene 3D view |
