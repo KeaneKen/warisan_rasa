@@ -227,6 +227,7 @@ GameObject:
   - component: {fileID: 251441407}
   - component: {fileID: 251441406}
   - component: {fileID: 251441405}
+  - component: {fileID: 251441408}
   m_Layer: 0
   m_Name: ImageTarget_PisangEpe
   m_TagString: Untagged
@@ -345,6 +346,19 @@ Transform:
   - {fileID: 1561875843}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &251441408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251441404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fe1fd1dc1e184ebf9e3f22ab41399a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WarisanRasa.Scan::ScanCardRecorder
+  foodId: pisang_epe
 --- !u!1001 &348209148
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -441,6 +455,7 @@ GameObject:
   - component: {fileID: 351264133}
   - component: {fileID: 351264132}
   - component: {fileID: 351264131}
+  - component: {fileID: 351264134}
   m_Layer: 0
   m_Name: ImageTarget_PisangIjo
   m_TagString: Untagged
@@ -557,6 +572,64 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 348209150}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &351264134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 351264130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fe1fd1dc1e184ebf9e3f22ab41399a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WarisanRasa.Scan::ScanCardRecorder
+  foodId: pisang_ijo
+--- !u!1 &868498677
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 868498679}
+  - component: {fileID: 868498678}
+  m_Layer: 0
+  m_Name: BackToMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &868498678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 868498677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 185664870ae1145b6878bc30c17f78ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WarisanRasa.Navigation::BackToMenu
+  menuSceneName: MainAppUI
+--- !u!4 &868498679
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 868498677}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1130185391
@@ -910,6 +983,7 @@ GameObject:
   - component: {fileID: 1645292519}
   - component: {fileID: 1645292518}
   - component: {fileID: 1645292517}
+  - component: {fileID: 1645292520}
   m_Layer: 0
   m_Name: ImageTarget_Coto
   m_TagString: Untagged
@@ -1028,6 +1102,19 @@ Transform:
   - {fileID: 1553152559}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1645292520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1645292516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fe1fd1dc1e184ebf9e3f22ab41399a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WarisanRasa.Scan::ScanCardRecorder
+  foodId: coto
 --- !u!1 &1752363289
 GameObject:
   m_ObjectHideFlags: 0
@@ -1039,6 +1126,7 @@ GameObject:
   - component: {fileID: 1752363290}
   - component: {fileID: 1752363292}
   - component: {fileID: 1752363291}
+  - component: {fileID: 1752363293}
   m_Layer: 0
   m_Name: ImageTarget_Jalangkote
   m_TagString: Untagged
@@ -1157,6 +1245,19 @@ MonoBehaviour:
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
   mPreview: {fileID: 0}
+--- !u!114 &1752363293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752363289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fe1fd1dc1e184ebf9e3f22ab41399a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WarisanRasa.Scan::ScanCardRecorder
+  foodId: jalangkote
 --- !u!1 &1775101095
 GameObject:
   m_ObjectHideFlags: 0
@@ -1288,6 +1389,7 @@ GameObject:
   - component: {fileID: 2059638123}
   - component: {fileID: 2059638122}
   - component: {fileID: 2059638121}
+  - component: {fileID: 2059638124}
   m_Layer: 0
   m_Name: ImageTarget_Konro
   m_TagString: Untagged
@@ -1406,6 +1508,19 @@ Transform:
   - {fileID: 1130185393}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2059638124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2059638120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fe1fd1dc1e184ebf9e3f22ab41399a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WarisanRasa.Scan::ScanCardRecorder
+  foodId: konro
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1417,3 +1532,4 @@ SceneRoots:
   - {fileID: 351264133}
   - {fileID: 251441407}
   - {fileID: 1645292519}
+  - {fileID: 868498679}
