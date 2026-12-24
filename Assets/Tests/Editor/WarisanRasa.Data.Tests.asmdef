@@ -3,6 +3,8 @@
     "rootNamespace": "",
     "references": [
         "WarisanRasa.Data",
+        "WarisanRasa.Scan",
+        "WarisanRasa.Navigation",
         "Unity.Timeline",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

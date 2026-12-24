@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/MainAppUI.unity
+    guid: 52132e2e310404043bd1026121b09118
+  - enabled: 1
     path: Assets/Scenes/ARScan.unity
     guid: 05b2963f0ae32d1489871be462c6b2c7
   - enabled: 1

@@ -91,6 +91,14 @@ public class FoodDataTests
     }
 
     [TestCaseSource(nameof(FoodIds))]
+    public void Thumbnail_IsAssigned(string id)
+    {
+        FoodData food = database.FindById(id);
+
+        Assert.IsNotNull(food.thumbnail, $"{id} has no thumbnail.");
+    }
+
+    [TestCaseSource(nameof(FoodIds))]
     public void Steps_HaveCaptionExceptTransition(string id)
     {
         FoodData food = database.FindById(id);

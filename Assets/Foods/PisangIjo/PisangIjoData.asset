@@ -15,7 +15,7 @@ MonoBehaviour:
   id: pisang_ijo
   displayName: Pisang Ijo
   shortDescription: Pisang berbalut adonan hijau beraroma pandan, disajikan dengan bubur sumsum, es serut, sirup merah, dan susu kental manis.
-  thumbnail: {fileID: 0}
+  thumbnail: {fileID: 21300000, guid: ab186cf76ae8541558ecfc90399f65e2, type: 3}
   ingredients:
   - pisang
   - tepung beras

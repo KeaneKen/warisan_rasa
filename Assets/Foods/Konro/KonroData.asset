@@ -15,7 +15,7 @@ MonoBehaviour:
   id: konro
   displayName: Konro
   shortDescription: Sup iga khas Bugis-Makassar berkuah hitam dari kluwak. Dulu dibuat dari iga kerbau dan hanya dimasak untuk acara besar.
-  thumbnail: {fileID: 0}
+  thumbnail: {fileID: 21300000, guid: 5124a54455ba246e794706aef293724a, type: 3}
   ingredients:
   - iga sapi
   - kluwak
