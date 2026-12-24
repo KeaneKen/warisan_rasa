@@ -34,8 +34,19 @@ public class WarisanRasaUIController : MonoBehaviour
         }
     }
 
-    private void Start()
+   private void Start()
     {
+        string targetTab = PlayerPrefs.GetString("TargetTab", "Home");
+        if (targetTab == "Paspor")
+        {
+            BukaHalamanPaspor();
+        }
+        else
+        {
+            BukaHalamanHome();
+        }
+
+        PlayerPrefs.DeleteKey("TargetTab"); // Hapus supaya buka awal tetap ke Beranda
         UpdateRiwayatScanState();
         UpdateProgresPaspor();
     }

@@ -11683,7 +11683,7 @@ MonoBehaviour:
   progressFillPaspor: {fileID: 1392320700}
   txtCountPaspor: {fileID: 1297822}
   txtCountPasporLegacy: {fileID: 0}
-  namaSceneAR: ARCameraScene
+  namaSceneAR: ARScan
 --- !u!114 &1716326395
 MonoBehaviour:
   m_ObjectHideFlags: 0
