@@ -11678,6 +11678,7 @@ MonoBehaviour:
   panelHome: {fileID: 1058887588}
   panelPaspor: {fileID: 205839422}
   bottomNavBar: {fileID: 1687612850}
+  spriteNavPaspor: {fileID: 21300000, guid: 84e3aa4c8ec634146844b1f639db1eac, type: 3}
   emptyStateRiwayat: {fileID: 298143728}
   scrollPasportKuliner: {fileID: 404752008}
   progressFillPaspor: {fileID: 1392320700}

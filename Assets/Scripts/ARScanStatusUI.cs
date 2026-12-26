@@ -22,13 +22,13 @@ public class ARScanStatusUI : MonoBehaviour
     public Color warnaTombolKanan = new Color(0.84f, 0.45f, 0.27f, 1f);
     public Color warnaIkonGelap = new Color(0.18f, 0.10f, 0.06f, 1f);
 
-    [Header("Pengaturan Audio (Opsional)")]
-    public AudioSource audioSource;
+    [Header("Pengaturan Audio")]
     public bool muteSaatAwal = false;
 
     private TextMeshProUGUI txtJudul;
     private TextMeshProUGUI txtDeskripsi;
     private Coroutine prosesScan;
+    private ObserverBehaviour kartuAktif; // Kartu yang sedang terdeteksi, null kalau tidak ada
     private bool isMuted;
     private UnityEngine.UI.Image imgIkonSuara;
     private Sprite spriteSuaraOn;
@@ -37,6 +37,7 @@ public class ARScanStatusUI : MonoBehaviour
     private void Start()
     {
         isMuted = muteSaatAwal;
+        TerapkanSuara();
         BangunSemuaUI();
         HubungkanSemuaImageTarget();
         TampilkanMencari();
@@ -213,7 +214,7 @@ public class ARScanStatusUI : MonoBehaviour
         UnityEngine.UI.Image imgRef = ikonRefObj.AddComponent<UnityEngine.UI.Image>();
         imgRef.sprite = spriteRefresh;
         imgRef.color = warnaIkonGelap;
-        btnUlang.onClick.AddListener(TampilkanMencari);
+        btnUlang.onClick.AddListener(UlangiHidangan);
     }
 
     private Button BuatTombolBulat(Transform parent, string nama, Sprite sprite, Vector2 pos, float ukuran, out RectTransform rect)
@@ -237,8 +238,32 @@ public class ARScanStatusUI : MonoBehaviour
     private void ToggleSuara()
     {
         isMuted = !isMuted;
-        if (audioSource != null) audioSource.mute = isMuted;
+        TerapkanSuara();
         if (imgIkonSuara != null) imgIkonSuara.sprite = isMuted ? spriteSuaraOff : spriteSuaraOn;
+    }
+
+    // Narasi diputar oleh AudioSource di tiap prefab makanan, jadi volumenya diatur lewat AudioListener.
+    private void TerapkanSuara()
+    {
+        AudioListener.volume = isMuted ? 0f : 1f;
+    }
+
+    // Putar ulang animasi dan narasi dari awal kalau ada kartu yang terdeteksi.
+    private void UlangiHidangan()
+    {
+        if (kartuAktif == null)
+        {
+            TampilkanMencari();
+            return;
+        }
+
+        FoodPlayer player = kartuAktif.GetComponentInChildren<FoodPlayer>(true);
+        if (player != null)
+        {
+            player.Replay();
+            player.Play();
+        }
+        OnKartuTerdeteksi(kartuAktif.TargetName);
     }
 
     private TextMeshProUGUI BuatTeks(Transform parent, string nama, float ukuran, FontStyles style, Color warna, Vector2 offsetMin, Vector2 offsetMax)
@@ -271,6 +296,8 @@ public class ARScanStatusUI : MonoBehaviour
 
     private void OnDestroy()
     {
+        AudioListener.volume = 1f; // Volume ini global, jangan sampai scene lain ikut bisu
+
         ObserverBehaviour[] targets = FindObjectsByType<ObserverBehaviour>(FindObjectsSortMode.None);
         foreach (var target in targets)
         {
@@ -283,10 +310,14 @@ public class ARScanStatusUI : MonoBehaviour
         bool terdeteksi = status.Status == Status.TRACKED || status.Status == Status.EXTENDED_TRACKED;
         if (terdeteksi)
         {
+            // Event ini juga muncul saat TRACKED <-> EXTENDED_TRACKED, jadi jangan ulangi teks untuk kartu yang sama
+            if (kartuAktif == behaviour) return;
+            kartuAktif = behaviour;
             OnKartuTerdeteksi(behaviour.TargetName);
         }
-        else
+        else if (kartuAktif == behaviour)
         {
+            kartuAktif = null;
             TampilkanMencari();
         }
     }
@@ -308,7 +339,7 @@ public class ARScanStatusUI : MonoBehaviour
         SetTeks("KARTU TERDETEKSI", "Harap tahan hingga sistem selesai scanning");
         yield return new WaitForSeconds(jedaTerdeteksi);
 
-        string nama = targetName.ToLower();
+        string nama = targetName.ToLowerInvariant().Replace(' ', '_');
         string judul = "HIDANGAN DITEMUKAN";
         string deskripsi = "Kuliner khas Warisan Rasa Makassar";
 
