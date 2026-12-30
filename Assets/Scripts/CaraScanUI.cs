@@ -4,6 +4,9 @@ using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using TMPro;
 
+using Vuforia;
+using Image = UnityEngine.UI.Image;
+
 public class CaraScanUIBuilder : MonoBehaviour
 {
     [Header("Pengaturan Pindah Scene")]
@@ -26,6 +29,38 @@ public class CaraScanUIBuilder : MonoBehaviour
     private Color warnaEmas        = new Color(0.89f, 0.68f, 0.25f, 1f);
     private Color warnaCokelatTua  = new Color(0.14f, 0.10f, 0.09f, 1f);
 
+    // static: tetap diingat saat pindah scene, hilang saat aplikasi ditutup penuh.
+    //fungsi utk menahan scanning saat tutorial tampil
+    private static bool sudahTampil;
+    private ImageTargetBehaviour[] imageTargets;
+
+    void Awake()
+    {
+        imageTargets = FindObjectsByType<ImageTargetBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        // Scanning ditahan selama tutorial akan tampil.
+        AturScanning(sudahTampil);
+    }
+
+    void AturScanning(bool aktif)
+    {
+        foreach (ImageTargetBehaviour target in imageTargets)
+        {
+            if (!aktif)
+            {
+                foreach (FoodPlayer player in target.GetComponentsInChildren<FoodPlayer>(true))
+                    if (player.isActiveAndEnabled) player.Pause();
+            }
+            target.gameObject.SetActive(aktif);
+        }
+
+        if (!aktif)
+        {
+            ARScanStatusUI status = FindFirstObjectByType<ARScanStatusUI>();
+            if (status != null) status.TampilkanMencari();
+        }
+    }
+
     void Start()
     {
         circleSprite        = BuatSpriteLingkaran(128, false, 0);
@@ -36,6 +71,10 @@ public class CaraScanUIBuilder : MonoBehaviour
         iconScanSprite      = BuatIkonScan(128);
 
         BangunUICaraScan();
+
+        // jika sdah pernah tmpil sekali slama aplikasi berjalan, maka tidak perlu tmpil lgi
+        panelCaraScan.SetActive(!sudahTampil);
+        sudahTampil = true;
     }
 
     void BangunUICaraScan()
@@ -274,12 +313,20 @@ public class CaraScanUIBuilder : MonoBehaviour
     {
         if (panelCaraScan != null)
             panelCaraScan.SetActive(false);
+
+        //scanning kmbli aktif stelah tutorial ditutup
+        AturScanning(true);
     }
 
     public void BukaAtauTutupCaraScan()
     {
-        if (panelCaraScan != null)
-            panelCaraScan.SetActive(!panelCaraScan.activeSelf);
+    
+        if (panelCaraScan == null) return;
+
+        //tombol ? menghentikan scanning jika tutorial mncul
+        bool buka = !panelCaraScan.activeSelf;
+        panelCaraScan.SetActive(buka);
+        AturScanning(!buka);
     }
 
     public void KeBeranda()
