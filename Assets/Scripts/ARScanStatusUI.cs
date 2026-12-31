@@ -23,13 +23,15 @@ public class ARScanStatusUI : MonoBehaviour
     public Color warnaIkonGelap = new Color(0.18f, 0.10f, 0.06f, 1f);
 
     [Header("Pengaturan Audio (Opsional)")]
-    public AudioSource audioSource;
+    // tidak digunakan tapi kalau mau pakai audioSource bisa aktifkan lagi
+    // public AudioSource audioSource;
     public bool muteSaatAwal = false;
 
     private TextMeshProUGUI txtJudul;
     private TextMeshProUGUI txtDeskripsi;
     private Coroutine prosesScan;
-    private bool isMuted;
+    private static bool isMuted;
+    private ObserverBehaviour targetAktif;
     private UnityEngine.UI.Image imgIkonSuara;
     private Sprite spriteSuaraOn;
     private Sprite spriteSuaraOff;
@@ -37,6 +39,7 @@ public class ARScanStatusUI : MonoBehaviour
     private void Start()
     {
         isMuted = muteSaatAwal;
+        AudioListener.volume = isMuted ? 0f : 1f;
         BangunSemuaUI();
         HubungkanSemuaImageTarget();
         TampilkanMencari();
@@ -93,16 +96,18 @@ public class ARScanStatusUI : MonoBehaviour
         // Teks Judul
         txtJudul = BuatTeks(
             panel.transform, "Txt_Judul", 40, FontStyles.Bold, warnaJudul,
-            new Vector2(68, 175),
-            new Vector2(-68, 245)
+            new Vector2(68, 180),
+            new Vector2(-68, 320)
         );
+        txtJudul.alignment = TextAlignmentOptions.BottomLeft;
 
         // Teks Deskripsi
         txtDeskripsi = BuatTeks(
             panel.transform, "Txt_Deskripsi", 27, FontStyles.Normal, warnaDeskripsi,
-            new Vector2(68, 120),
-            new Vector2(-68, 175)
+            new Vector2(68, 20),
+            new Vector2(-68, 165)
         );
+        txtDeskripsi.alignment = TextAlignmentOptions.TopLeft;
     }
 
     private void BangunFrameKuning(Transform parent)
@@ -198,7 +203,7 @@ public class ARScanStatusUI : MonoBehaviour
         txtTanya.alignment = TextAlignmentOptions.Center;
         btnBantuan.onClick.AddListener(() =>
         {
-            CaraScanUIBuilder caraScan = FindFirstObjectByType<CaraScanUIBuilder>();
+            CaraScanUIBuilder caraScan = FindAnyObjectByType<CaraScanUIBuilder>();
             if (caraScan != null) caraScan.BukaAtauTutupCaraScan();
         });
 
@@ -237,7 +242,8 @@ public class ARScanStatusUI : MonoBehaviour
     private void ToggleSuara()
     {
         isMuted = !isMuted;
-        if (audioSource != null) audioSource.mute = isMuted;
+        // atur volume 
+        AudioListener.volume = isMuted ? 0f : 1f;
         if (imgIkonSuara != null) imgIkonSuara.sprite = isMuted ? spriteSuaraOff : spriteSuaraOn;
     }
 
@@ -262,7 +268,7 @@ public class ARScanStatusUI : MonoBehaviour
 
     private void HubungkanSemuaImageTarget()
     {
-        ObserverBehaviour[] targets = FindObjectsByType<ObserverBehaviour>(FindObjectsSortMode.None);
+        ObserverBehaviour[] targets = FindObjectsByType<ObserverBehaviour>(FindObjectsInactive.Include);
         foreach (var target in targets)
         {
             target.OnTargetStatusChanged += OnTargetStatusChanged;
@@ -271,7 +277,8 @@ public class ARScanStatusUI : MonoBehaviour
 
     private void OnDestroy()
     {
-        ObserverBehaviour[] targets = FindObjectsByType<ObserverBehaviour>(FindObjectsSortMode.None);
+        AudioListener.volume = 1f;   // mute hanya berlaku di halaman Scan
+        ObserverBehaviour[] targets = FindObjectsByType<ObserverBehaviour>(FindObjectsInactive.Include);
         foreach (var target in targets)
         {
             target.OnTargetStatusChanged -= OnTargetStatusChanged;
@@ -283,9 +290,12 @@ public class ARScanStatusUI : MonoBehaviour
         bool terdeteksi = status.Status == Status.TRACKED || status.Status == Status.EXTENDED_TRACKED;
         if (terdeteksi)
         {
+            // Abaikan perubahan tracked <-> extended tracked pada kartu yang sama.
+            if (behaviour == targetAktif) return;
+            targetAktif = behaviour;
             OnKartuTerdeteksi(behaviour.TargetName);
         }
-        else
+        else if (behaviour == targetAktif)
         {
             TampilkanMencari();
         }
@@ -293,6 +303,7 @@ public class ARScanStatusUI : MonoBehaviour
 
     public void TampilkanMencari()
     {
+        targetAktif = null;
         if (prosesScan != null) StopCoroutine(prosesScan);
         SetTeks("ARAHKAN KAMERA KE KARTU!", "Mencari kartu Warisan Rasa...");
     }
@@ -308,7 +319,7 @@ public class ARScanStatusUI : MonoBehaviour
         SetTeks("KARTU TERDETEKSI", "Harap tahan hingga sistem selesai scanning");
         yield return new WaitForSeconds(jedaTerdeteksi);
 
-        string nama = targetName.ToLower();
+        string nama = targetName.ToLower().Replace(" ", "_");
         string judul = "HIDANGAN DITEMUKAN";
         string deskripsi = "Kuliner khas Warisan Rasa Makassar";
 
