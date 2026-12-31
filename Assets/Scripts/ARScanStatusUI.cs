@@ -326,27 +326,27 @@ public class ARScanStatusUI : MonoBehaviour
         if (nama.Contains("pisang_ijo") || nama.Contains("pisangijo"))
         {
             judul = "ES PISANG IJO";
-            deskripsi = "Pisang berbalut adonan hijau lembut dengan vla santan & sirup.";
+            deskripsi = "Es Pisang ijo adalah hidangan penutup khas Makassar berupa pisang kukus berbalut adonan tepung hijau yang disajikan dingin dengan bubur sumsum, sirup merah, dan susu kental manis.";
         }
         else if (nama.Contains("jalangkote"))
         {
             judul = "JALANGKOTE";
-            deskripsi = "Pastel goreng renyah isi bihun & sayur dengan sambal cair pedas.";
+            deskripsi = "Camilan goreng khas Makassar. Sekilas mirip pastel tetapi memiliki kulit lebih tipis, renyah, dan  disajikan hangat bersama sambal cair pedas-asam-manis berbahan cabai dan cuka";
         }
         else if (nama.Contains("konro"))
         {
             judul = "KONRO";
-            deskripsi = "Sup iga sapi berkuah cokelat kaya rempah kluwek khas Makassar.";
+            deskripsi = "Dikenal juga dengan pallu konro adalah sup iga sapi khas Makassar, Sulawesi Selatan, berkuah cokelat kehitaman yang gurih dan kaya rempah. Warna gelap kuahnya berasal dari kluwek (pucung).";
         }
         else if (nama.Contains("coto"))
         {
             judul = "COTO MAKASSAR";
-            deskripsi = "Sup daging & jeroan sapi berkuah kacang yang gurih dan aromatik.";
+            deskripsi = "Sup daging dan jeroan sapi tradisional khas Makassar, Sulawesi Selatan, yang berkuah rempah kental";
         }
         else if (nama.Contains("pisang_epe") || nama.Contains("pisangepe"))
         {
             judul = "PISANG EPE";
-            deskripsi = "Pisang kepok bakar pipih dengan siraman saus gula merah.";
+            deskripsi = "Jajanan khas Makassar, Sulawesi Selatan, berupa pisang kepok atau pisang raja yang dipanggang, dipipihkan (epe berarti dipipihkan dalam bahasa Makassar).";
         }
 
         SetTeks(judul, deskripsi);
