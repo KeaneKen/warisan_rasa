@@ -83,7 +83,7 @@ public class ARScanStatusUI : MonoBehaviour
 
         // Tinggi panel mengikuti isi teks, memanjang ke atas.
         VerticalLayoutGroup susunan = panel.AddComponent<VerticalLayoutGroup>();
-        susunan.padding = new RectOffset(68, 68, 80, 140);   // kiri, kanan, atas, bawah
+        susunan.padding = new RectOffset(68, 68, 70, 140);   // kiri, kanan, atas, bawah
         susunan.spacing = 16f;
         susunan.childControlWidth = true;
         susunan.childControlHeight = true;
