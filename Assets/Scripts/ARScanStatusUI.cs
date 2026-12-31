@@ -83,7 +83,7 @@ public class ARScanStatusUI : MonoBehaviour
 
         // Tinggi panel mengikuti isi teks, memanjang ke atas.
         VerticalLayoutGroup susunan = panel.AddComponent<VerticalLayoutGroup>();
-        susunan.padding = new RectOffset(68, 68, 50, 70);   // kiri, kanan, atas, bawah
+        susunan.padding = new RectOffset(68, 68, 80, 140);   // kiri, kanan, atas, bawah
         susunan.spacing = 16f;
         susunan.childControlWidth = true;
         susunan.childControlHeight = true;
@@ -227,7 +227,7 @@ public class ARScanStatusUI : MonoBehaviour
         UnityEngine.UI.Image imgRef = ikonRefObj.AddComponent<UnityEngine.UI.Image>();
         imgRef.sprite = spriteRefresh;
         imgRef.color = warnaIkonGelap;
-        btnUlang.onClick.AddListener(TampilkanMencari);
+        btnUlang.onClick.AddListener(UlangiScan);
     }
 
     private Button BuatTombolBulat(Transform parent, string nama, Sprite sprite, Vector2 pos, float ukuran, out RectTransform rect)
@@ -296,6 +296,8 @@ public class ARScanStatusUI : MonoBehaviour
 
     private void OnTargetStatusChanged(ObserverBehaviour behaviour, TargetStatus status)
     {
+        if (!(behaviour is ImageTargetBehaviour)) return; //hnya tngani image target/kartu
+
         bool terdeteksi = status.Status == Status.TRACKED || status.Status == Status.EXTENDED_TRACKED;
         if (terdeteksi)
         {
@@ -308,6 +310,17 @@ public class ARScanStatusUI : MonoBehaviour
         {
             TampilkanMencari();
         }
+    }
+
+    public void UlangiScan()
+    {
+        foreach (FoodPlayer player in FindObjectsByType<FoodPlayer>(FindObjectsInactive.Include))
+        {
+            if (player.isActiveAndEnabled) player.Replay();
+        }
+
+        if (targetAktif != null) OnKartuTerdeteksi(targetAktif.TargetName);
+        else TampilkanMencari();
     }
 
     public void TampilkanMencari()
