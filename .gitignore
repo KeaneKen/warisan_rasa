@@ -139,3 +139,7 @@ CLAUDE.md
 CLAUDE.md.meta
 CLAUDE.local.md
 .claude/
+
+# macOS and VS Code files
+.DS_Store
+.vscode/
