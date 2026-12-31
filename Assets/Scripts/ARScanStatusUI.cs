@@ -32,6 +32,8 @@ public class ARScanStatusUI : MonoBehaviour
     private Coroutine prosesScan;
     private static bool isMuted;
     private ObserverBehaviour targetAktif;
+    private RectTransform bingkai;
+    private Vector2 posisiBingkai, ukuranBingkai;
     private UnityEngine.UI.Image imgIkonSuara;
     private Sprite spriteSuaraOn;
     private Sprite spriteSuaraOff;
@@ -83,7 +85,7 @@ public class ARScanStatusUI : MonoBehaviour
 
         // Tinggi panel mengikuti isi teks, memanjang ke atas.
         VerticalLayoutGroup susunan = panel.AddComponent<VerticalLayoutGroup>();
-        susunan.padding = new RectOffset(68, 68, 70, 140);   // kiri, kanan, atas, bawah
+        susunan.padding = new RectOffset(68, 68, 65, 140);   // kiri, kanan, atas, bawah
         susunan.spacing = 16f;
         susunan.childControlWidth = true;
         susunan.childControlHeight = true;
@@ -119,6 +121,49 @@ public class ARScanStatusUI : MonoBehaviour
         txtDeskripsi.alignment = TextAlignmentOptions.TopLeft;
     }
 
+    private void LateUpdate()
+    {
+        if (bingkai == null) return;
+
+        Vector2 posisi = posisiBingkai;
+        Vector2 ukuran = ukuranBingkai;
+        Color warna = warnaKuningFrame;
+
+        ImageTargetBehaviour kartu = targetAktif as ImageTargetBehaviour;
+        if (kartu != null && kartu.TargetStatus.Status == Status.TRACKED && VuforiaBehaviour.Instance != null)
+        {
+            Camera kamera = VuforiaBehaviour.Instance.GetComponent<Camera>();
+            RectTransform canvas = (RectTransform)bingkai.parent;
+            Vector2 setengah = kartu.GetSize() * 0.5f;
+            Vector2 min = Vector2.positiveInfinity;
+            Vector2 max = Vector2.negativeInfinity;
+
+            // Proyeksikan keempat sudut kartu ke layar.
+            for (int i = 0; i < 4; i++)
+            {
+                float x = (i % 2 == 0) ? -setengah.x : setengah.x;
+                float z = (i < 2) ? -setengah.y : setengah.y;
+                Vector3 sudut = kartu.transform.position + kartu.transform.right * x + kartu.transform.forward * z;
+
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                    canvas, kamera.WorldToScreenPoint(sudut), null, out Vector2 titik);
+                min = Vector2.Min(min, titik);
+                max = Vector2.Max(max, titik);
+            }
+
+            posisi = (min + max) * 0.5f;
+            ukuran = max - min + Vector2.one * 40f;   // jarak dari tepi gambar
+            warna = new Color32(214, 115, 72, 255); 
+        }
+
+        float halus = 12f * Time.deltaTime;
+        bingkai.anchoredPosition = Vector2.Lerp(bingkai.anchoredPosition, posisi, halus);
+        bingkai.sizeDelta = Vector2.Lerp(bingkai.sizeDelta, ukuran, halus);
+
+        foreach (UnityEngine.UI.Image garisBingkai in bingkai.GetComponentsInChildren<UnityEngine.UI.Image>())
+            garisBingkai.color = warna;
+    }
+
     private void BangunFrameKuning(Transform parent)
     {
         float ukuranKotak = 680f;
@@ -134,6 +179,11 @@ public class ARScanStatusUI : MonoBehaviour
         fRect.pivot = new Vector2(0.5f, 0.5f);
         fRect.anchoredPosition = new Vector2(0, offsetY);
         fRect.sizeDelta = new Vector2(ukuranKotak, ukuranKotak + 120f);
+
+        
+        bingkai = fRect;
+        posisiBingkai = fRect.anchoredPosition;
+        ukuranBingkai = fRect.sizeDelta;
 
         Sprite spritePill = BuatSpriteKapsul(64);
 
