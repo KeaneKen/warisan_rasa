@@ -81,6 +81,15 @@ public class ARScanStatusUI : MonoBehaviour
         panelImg.type = UnityEngine.UI.Image.Type.Sliced;
         panelImg.color = warnaPanel;
 
+        // Tinggi panel mengikuti isi teks, memanjang ke atas.
+        VerticalLayoutGroup susunan = panel.AddComponent<VerticalLayoutGroup>();
+        susunan.padding = new RectOffset(68, 68, 50, 70);   // kiri, kanan, atas, bawah
+        susunan.spacing = 16f;
+        susunan.childControlWidth = true;
+        susunan.childControlHeight = true;
+        susunan.childForceExpandHeight = false;
+        panel.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
         // Garis pemisah tipis tepat di batas bawah panel (di tepi atas Bottom_NavBar)
         GameObject garis = new GameObject("Garis_Pemisah");
         garis.transform.SetParent(panel.transform, false);
