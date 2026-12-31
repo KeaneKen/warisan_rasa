@@ -9,6 +9,7 @@ public class WarisanRasaUIController : MonoBehaviour
     public GameObject panelHome;
     public GameObject panelPaspor;
     public GameObject bottomNavBar;
+    public Sprite spriteNavPaspor; // Gambar nav bar saat halaman Pasport dibuka dari scene AR
 
     [Header("State Riwayat Scan")]
     public GameObject emptyStateRiwayat;
@@ -40,6 +41,9 @@ public class WarisanRasaUIController : MonoBehaviour
         if (targetTab == "Paspor")
         {
             BukaHalamanPaspor();
+
+            BottomNavAspectSync navSync = bottomNavBar != null ? bottomNavBar.GetComponent<BottomNavAspectSync>() : null;
+            if (navSync != null) navSync.SetMenuSprite(spriteNavPaspor);
         }
         else
         {

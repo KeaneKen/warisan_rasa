@@ -22,14 +22,19 @@ public class ARScanStatusUI : MonoBehaviour
     public Color warnaTombolKanan = new Color(0.84f, 0.45f, 0.27f, 1f);
     public Color warnaIkonGelap = new Color(0.18f, 0.10f, 0.06f, 1f);
 
-    [Header("Pengaturan Audio (Opsional)")]
-    public AudioSource audioSource;
+    [Header("Pengaturan Audio")]
     public bool muteSaatAwal = false;
 
     private TextMeshProUGUI txtJudul;
     private TextMeshProUGUI txtDeskripsi;
     private Coroutine prosesScan;
     private bool isMuted;
+    private ObserverBehaviour targetAktif;
+    private RectTransform bingkai;
+    private Vector2 posisiBingkai, ukuranBingkai;
+    private UnityEngine.UI.Image[] sikuBingkai;
+    private const float PanjangSiku = 185f;
+    private const float TebalSiku = 20f;
     private UnityEngine.UI.Image imgIkonSuara;
     private Sprite spriteSuaraOn;
     private Sprite spriteSuaraOff;
@@ -37,6 +42,7 @@ public class ARScanStatusUI : MonoBehaviour
     private void Start()
     {
         isMuted = muteSaatAwal;
+        AudioListener.volume = isMuted ? 0f : 1f;
         BangunSemuaUI();
         HubungkanSemuaImageTarget();
         TampilkanMencari();
@@ -78,10 +84,20 @@ public class ARScanStatusUI : MonoBehaviour
         panelImg.type = UnityEngine.UI.Image.Type.Sliced;
         panelImg.color = warnaPanel;
 
+        // Tinggi panel mengikuti isi teks, memanjang ke atas.
+        VerticalLayoutGroup susunan = panel.AddComponent<VerticalLayoutGroup>();
+        susunan.padding = new RectOffset(68, 68, 50, 150);   // kiri, kanan, atas, bawah
+        susunan.spacing = 16f;
+        susunan.childControlWidth = true;
+        susunan.childControlHeight = true;
+        susunan.childForceExpandHeight = false;
+        panel.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
         // Garis pemisah tipis tepat di batas bawah panel (di tepi atas Bottom_NavBar)
         GameObject garis = new GameObject("Garis_Pemisah");
         garis.transform.SetParent(panel.transform, false);
         RectTransform gRect = garis.AddComponent<RectTransform>();
+        garis.AddComponent<LayoutElement>().ignoreLayout = true;   // jangan diatur VerticalLayoutGroup, nanti tingginya jadi 0
         gRect.anchorMin = new Vector2(0, 0);
         gRect.anchorMax = new Vector2(1, 0);
         gRect.pivot = new Vector2(0.5f, 0);
@@ -93,23 +109,76 @@ public class ARScanStatusUI : MonoBehaviour
         // Teks Judul
         txtJudul = BuatTeks(
             panel.transform, "Txt_Judul", 40, FontStyles.Bold, warnaJudul,
-            new Vector2(68, 175),
-            new Vector2(-68, 245)
+            new Vector2(68, 180),
+            new Vector2(-68, 320)
         );
+        txtJudul.alignment = TextAlignmentOptions.BottomLeft;
 
         // Teks Deskripsi
         txtDeskripsi = BuatTeks(
             panel.transform, "Txt_Deskripsi", 27, FontStyles.Normal, warnaDeskripsi,
-            new Vector2(68, 120),
-            new Vector2(-68, 175)
+            new Vector2(68, 20),
+            new Vector2(-68, 165)
         );
+        txtDeskripsi.alignment = TextAlignmentOptions.TopLeft;
+    }
+
+    private void LateUpdate()
+    {
+        if (bingkai == null) return;
+
+        Vector2 posisi = posisiBingkai;
+        Vector2 ukuran = ukuranBingkai;
+        Color warna = warnaKuningFrame;
+
+        ImageTargetBehaviour kartu = targetAktif as ImageTargetBehaviour;
+        if (kartu != null && kartu.TargetStatus.Status == Status.TRACKED && VuforiaBehaviour.Instance != null)
+        {
+            Camera kamera = VuforiaBehaviour.Instance.GetComponent<Camera>();
+            RectTransform canvas = (RectTransform)bingkai.parent;
+            Vector2 setengah = kartu.GetSize() * 0.5f;
+            Vector2 min = Vector2.positiveInfinity;
+            Vector2 max = Vector2.negativeInfinity;
+
+            // Proyeksikan keempat sudut kartu ke layar.
+            for (int i = 0; i < 4; i++)
+            {
+                float x = (i % 2 == 0) ? -setengah.x : setengah.x;
+                float z = (i < 2) ? -setengah.y : setengah.y;
+                Vector3 sudut = kartu.transform.position + kartu.transform.right * x + kartu.transform.forward * z;
+
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                    canvas, kamera.WorldToScreenPoint(sudut), null, out Vector2 titik);
+                min = Vector2.Min(min, titik);
+                max = Vector2.Max(max, titik);
+            }
+
+            posisi = (min + max) * 0.5f;
+            ukuran = max - min + Vector2.one * 40f;   // jarak dari tepi gambar
+            warna = new Color32(214, 115, 72, 255); 
+        }
+
+        float halus = 12f * Time.deltaTime;
+        bingkai.anchoredPosition = Vector2.Lerp(bingkai.anchoredPosition, posisi, halus);
+        bingkai.sizeDelta = Vector2.Lerp(bingkai.sizeDelta, ukuran, halus);
+
+        // Siku ikut memendek saat bingkai kecil (kartu jauh), supaya tidak saling menimpa.
+        float panjangH = Mathf.Min(PanjangSiku, bingkai.sizeDelta.x * 0.35f);
+        float panjangV = Mathf.Min(PanjangSiku, bingkai.sizeDelta.y * 0.35f);
+        foreach (UnityEngine.UI.Image siku in sikuBingkai)
+        {
+            siku.color = warna;
+            siku.rectTransform.sizeDelta = siku.name == "Siku_H"
+                ? new Vector2(panjangH, TebalSiku)
+                : new Vector2(TebalSiku, panjangV);
+        }
     }
 
     private void BangunFrameKuning(Transform parent)
     {
         float ukuranKotak = 680f;
-        float panjangGaris = 185f;
-        float tebal = 20f;
+        float panjangGaris = PanjangSiku;
+        float tebal = TebalSiku;
         float offsetY = 170f;
 
         GameObject frame = new GameObject("Frame_Scan_Kuning");
@@ -121,12 +190,18 @@ public class ARScanStatusUI : MonoBehaviour
         fRect.anchoredPosition = new Vector2(0, offsetY);
         fRect.sizeDelta = new Vector2(ukuranKotak, ukuranKotak + 120f);
 
+        bingkai = fRect;
+        posisiBingkai = fRect.anchoredPosition;
+        ukuranBingkai = fRect.sizeDelta;
+
         Sprite spritePill = BuatSpriteKapsul(64);
 
         BuatSiku(frame.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(panjangGaris, tebal), new Vector2(tebal, panjangGaris), spritePill);
         BuatSiku(frame.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-panjangGaris, tebal), new Vector2(-tebal, panjangGaris), spritePill);
         BuatSiku(frame.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(panjangGaris, -tebal), new Vector2(tebal, -panjangGaris), spritePill);
         BuatSiku(frame.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-panjangGaris, -tebal), new Vector2(-tebal, -panjangGaris), spritePill);
+
+        sikuBingkai = frame.GetComponentsInChildren<UnityEngine.UI.Image>();
     }
 
     private void BuatSiku(Transform parent, Vector2 anchor, Vector2 pivot, Vector2 sizeH, Vector2 sizeV, Sprite sprite)
@@ -198,7 +273,7 @@ public class ARScanStatusUI : MonoBehaviour
         txtTanya.alignment = TextAlignmentOptions.Center;
         btnBantuan.onClick.AddListener(() =>
         {
-            CaraScanUIBuilder caraScan = FindFirstObjectByType<CaraScanUIBuilder>();
+            CaraScanUIBuilder caraScan = FindAnyObjectByType<CaraScanUIBuilder>();
             if (caraScan != null) caraScan.BukaAtauTutupCaraScan();
         });
 
@@ -213,7 +288,7 @@ public class ARScanStatusUI : MonoBehaviour
         UnityEngine.UI.Image imgRef = ikonRefObj.AddComponent<UnityEngine.UI.Image>();
         imgRef.sprite = spriteRefresh;
         imgRef.color = warnaIkonGelap;
-        btnUlang.onClick.AddListener(TampilkanMencari);
+        btnUlang.onClick.AddListener(UlangiScan);
     }
 
     private Button BuatTombolBulat(Transform parent, string nama, Sprite sprite, Vector2 pos, float ukuran, out RectTransform rect)
@@ -237,7 +312,8 @@ public class ARScanStatusUI : MonoBehaviour
     private void ToggleSuara()
     {
         isMuted = !isMuted;
-        if (audioSource != null) audioSource.mute = isMuted;
+        // atur volume 
+        AudioListener.volume = isMuted ? 0f : 1f;
         if (imgIkonSuara != null) imgIkonSuara.sprite = isMuted ? spriteSuaraOff : spriteSuaraOn;
     }
 
@@ -262,7 +338,7 @@ public class ARScanStatusUI : MonoBehaviour
 
     private void HubungkanSemuaImageTarget()
     {
-        ObserverBehaviour[] targets = FindObjectsByType<ObserverBehaviour>(FindObjectsSortMode.None);
+        ObserverBehaviour[] targets = FindObjectsByType<ObserverBehaviour>(FindObjectsInactive.Include);
         foreach (var target in targets)
         {
             target.OnTargetStatusChanged += OnTargetStatusChanged;
@@ -271,7 +347,8 @@ public class ARScanStatusUI : MonoBehaviour
 
     private void OnDestroy()
     {
-        ObserverBehaviour[] targets = FindObjectsByType<ObserverBehaviour>(FindObjectsSortMode.None);
+        AudioListener.volume = 1f;   // mute hanya berlaku di halaman Scan
+        ObserverBehaviour[] targets = FindObjectsByType<ObserverBehaviour>(FindObjectsInactive.Include);
         foreach (var target in targets)
         {
             target.OnTargetStatusChanged -= OnTargetStatusChanged;
@@ -280,19 +357,43 @@ public class ARScanStatusUI : MonoBehaviour
 
     private void OnTargetStatusChanged(ObserverBehaviour behaviour, TargetStatus status)
     {
+        if (!(behaviour is ImageTargetBehaviour)) return; //hnya tngani image target/kartu
+
         bool terdeteksi = status.Status == Status.TRACKED || status.Status == Status.EXTENDED_TRACKED;
         if (terdeteksi)
         {
+            // Abaikan perubahan tracked <-> extended tracked pada kartu yang sama.
+            if (behaviour == targetAktif) return;
+            targetAktif = behaviour;
             OnKartuTerdeteksi(behaviour.TargetName);
         }
-        else
+        else if (behaviour == targetAktif)
         {
             TampilkanMencari();
         }
     }
 
+    public void UlangiScan()
+    {
+        if (targetAktif == null)
+        {
+            TampilkanMencari();
+            return;
+        }
+
+        // Putar ulang animasi dan narasi kartu yang sedang terdeteksi.
+        FoodPlayer player = targetAktif.GetComponentInChildren<FoodPlayer>();
+        if (player != null)
+        {
+            player.Replay();
+            player.Play();
+        }
+        OnKartuTerdeteksi(targetAktif.TargetName);
+    }
+
     public void TampilkanMencari()
     {
+        targetAktif = null;
         if (prosesScan != null) StopCoroutine(prosesScan);
         SetTeks("ARAHKAN KAMERA KE KARTU!", "Mencari kartu Warisan Rasa...");
     }
@@ -308,34 +409,34 @@ public class ARScanStatusUI : MonoBehaviour
         SetTeks("KARTU TERDETEKSI", "Harap tahan hingga sistem selesai scanning");
         yield return new WaitForSeconds(jedaTerdeteksi);
 
-        string nama = targetName.ToLower();
+        string nama = targetName.ToLower().Replace(" ", "_");
         string judul = "HIDANGAN DITEMUKAN";
         string deskripsi = "Kuliner khas Warisan Rasa Makassar";
 
         if (nama.Contains("pisang_ijo") || nama.Contains("pisangijo"))
         {
             judul = "ES PISANG IJO";
-            deskripsi = "Pisang berbalut adonan hijau lembut dengan vla santan & sirup.";
+            deskripsi = "Es Pisang ijo adalah hidangan penutup khas Makassar berupa pisang kukus berbalut adonan tepung hijau yang disajikan dingin dengan bubur sumsum, sirup merah, dan susu kental manis.";
         }
         else if (nama.Contains("jalangkote"))
         {
             judul = "JALANGKOTE";
-            deskripsi = "Pastel goreng renyah isi bihun & sayur dengan sambal cair pedas.";
+            deskripsi = "Camilan goreng khas Makassar. Sekilas mirip pastel tetapi memiliki kulit lebih tipis, renyah, dan disajikan hangat bersama sambal cair pedas-asam-manis berbahan cabai dan cuka.";
         }
         else if (nama.Contains("konro"))
         {
             judul = "KONRO";
-            deskripsi = "Sup iga sapi berkuah cokelat kaya rempah kluwek khas Makassar.";
+            deskripsi = "Dikenal juga dengan pallu konro adalah sup iga sapi khas Makassar, Sulawesi Selatan, berkuah cokelat kehitaman yang gurih dan kaya rempah. Warna gelap kuahnya berasal dari kluwek (pucung).";
         }
         else if (nama.Contains("coto"))
         {
             judul = "COTO MAKASSAR";
-            deskripsi = "Sup daging & jeroan sapi berkuah kacang yang gurih dan aromatik.";
+            deskripsi = "Sup daging dan jeroan sapi tradisional khas Makassar, Sulawesi Selatan, yang berkuah rempah kental.";
         }
         else if (nama.Contains("pisang_epe") || nama.Contains("pisangepe"))
         {
             judul = "PISANG EPE";
-            deskripsi = "Pisang kepok bakar pipih dengan siraman saus gula merah.";
+            deskripsi = "Jajanan khas Makassar, Sulawesi Selatan, berupa pisang kepok atau pisang raja yang dipanggang, dipipihkan (epe berarti dipipihkan dalam bahasa Makassar).";
         }
 
         SetTeks(judul, deskripsi);
